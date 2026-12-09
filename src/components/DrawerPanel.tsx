@@ -4,6 +4,7 @@ import {
   ImagePlus,
   KeyRound,
   Plus,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   Upload,
@@ -33,6 +34,7 @@ interface DrawerPanelProps {
   ) => void;
   onCancelGeneration: () => void;
   onUploadStripFile: (file: File) => void;
+  onEditStripCrop: (strip: ZoetropeStrip) => void;
   onQuickSetStylePreset: (preset: StylePreset) => void;
   generationState: GenerationState;
   settings: AppSettings;
@@ -50,6 +52,7 @@ export function DrawerPanel({
   onGenerateStrip,
   onCancelGeneration,
   onUploadStripFile,
+  onEditStripCrop,
   onQuickSetStylePreset,
   generationState,
   settings,
@@ -164,18 +167,33 @@ export function DrawerPanel({
                   )}
 
                   {!strip.isPreset && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onDeleteCustomStrip(strip.id);
-                      }}
-                      title="Delete custom strip"
-                      aria-label={`Delete ${strip.name}`}
-                      className="w-5 h-5 rounded-full bg-black/80 text-stone-300 hover:text-red-300 flex items-center justify-center border border-white/15"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onEditStripCrop(strip);
+                        }}
+                        title={`Adjust grid & crop for ${strip.name}`}
+                        aria-label={`Crop ${strip.name}`}
+                        className="w-5 h-5 rounded-full bg-black/80 text-stone-300 hover:text-[#e6cfa0] flex items-center justify-center border border-white/15"
+                      >
+                        <SlidersHorizontal className="w-2.5 h-2.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onDeleteCustomStrip(strip.id);
+                        }}
+                        title="Delete custom strip"
+                        aria-label={`Delete ${strip.name}`}
+                        className="w-5 h-5 rounded-full bg-black/80 text-stone-300 hover:text-red-300 flex items-center justify-center border border-white/15"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </>
                   )}
                 </div>
               </div>
