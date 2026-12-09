@@ -2,7 +2,7 @@ import { ProcessedStrip, StripLayout } from '../types';
 
 const FRAME_COUNT = 12;
 const TARGET_FRAME_SIZE = 256;
-const THUMB_FRAME_WIDTH = 60;
+const THUMB_FRAME_WIDTH = 44;
 const THUMB_FRAME_HEIGHT = 44;
 
 export function detectLayout(width: number, height: number): StripLayout {
@@ -123,15 +123,12 @@ export async function processStripImage(
   thumbCtx.imageSmoothingEnabled = true;
   thumbCtx.imageSmoothingQuality = 'high';
   for (let i = 0; i < FRAME_COUNT; i++) {
-    // Fit vertical center slightly zoomed so wide strip thumbnails match the drawer rows
-    const cropY = TARGET_FRAME_SIZE * 0.13;
-    const cropH = TARGET_FRAME_SIZE * 0.74;
     thumbCtx.drawImage(
       frames[i],
       0,
-      cropY,
+      0,
       TARGET_FRAME_SIZE,
-      cropH,
+      TARGET_FRAME_SIZE,
       i * THUMB_FRAME_WIDTH,
       0,
       THUMB_FRAME_WIDTH,
@@ -145,6 +142,47 @@ export async function processStripImage(
     stripCanvas,
     thumbnailDataUrl: thumbCanvas.toDataURL('image/jpeg', 0.88),
     frameSize: TARGET_FRAME_SIZE,
+  };
+}
+
+/**
+ * Packs a processed 12-frame strip back into a borderless 1024×768 (4×3) JPEG sprite sheet
+ * so any preset, uploaded, or generated strip can be remixed/edited with Nano Banana 3.
+ */
+export function packProcessedToGridDataUrl(processed: ProcessedStrip): {
+  dataUrl: string;
+  mimeType: string;
+  base64: string;
+} {
+  const cols = 4;
+  const rows = 3;
+  const cell = TARGET_FRAME_SIZE;
+  const canvas = document.createElement('canvas');
+  canvas.width = cols * cell;
+  canvas.height = rows * cell;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Failed to acquire 2D canvas context for grid packing.');
+  }
+
+  for (let i = 0; i < FRAME_COUNT; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const frame = processed.frames[i];
+    if (frame) {
+      ctx.drawImage(frame, col * cell, row * cell, cell, cell);
+    }
+  }
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+  const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+  if (!match) {
+    throw new Error('Failed to encode packed sprite sheet.');
+  }
+  return {
+    dataUrl,
+    mimeType: match[1],
+    base64: match[2],
   };
 }
 

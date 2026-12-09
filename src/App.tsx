@@ -5,7 +5,11 @@ import { MotionPreview2D } from './components/MotionPreview2D';
 import { DrawerPanel } from './components/DrawerPanel';
 import { SettingsModal } from './components/SettingsModal';
 import { generateZoetropeStrip } from './lib/geminiApi';
-import { fileToDataUrl, processStripImage } from './lib/stripProcessor';
+import {
+  fileToDataUrl,
+  packProcessedToGridDataUrl,
+  processStripImage,
+} from './lib/stripProcessor';
 import {
   deleteCustomStrip,
   loadCustomStrips,
@@ -19,6 +23,7 @@ import {
   LightingTheme,
   ProcessedStrip,
   ReferenceImageData,
+  StylePreset,
   ViewMode,
   ZoetropeStrip,
 } from './types';
@@ -206,6 +211,14 @@ export default function App() {
     saveSettings(next);
   }, []);
 
+  const handleQuickSetStylePreset = useCallback((preset: StylePreset) => {
+    setSettings((prev) => {
+      const next = { ...prev, stylePreset: preset };
+      saveSettings(next);
+      return next;
+    });
+  }, []);
+
   const handleCancelGeneration = useCallback(() => {
     abortControllerRef.current?.abort();
     abortControllerRef.current = null;
@@ -213,7 +226,11 @@ export default function App() {
   }, []);
 
   const handleGenerateStrip = useCallback(
-    async (prompt: string, referenceImage: ReferenceImageData | null) => {
+    async (
+      prompt: string,
+      referenceImage: ReferenceImageData | null,
+      remixStrip?: ZoetropeStrip | null
+    ) => {
       abortControllerRef.current?.abort();
       const controller = new AbortController();
       abortControllerRef.current = controller;
@@ -221,20 +238,43 @@ export default function App() {
       setGenerationState({ status: 'generating' });
 
       try {
+        let remixSource:
+          | { mimeType: string; base64: string; originalPrompt?: string }
+          | undefined;
+        if (remixStrip) {
+          const processed = processedMap[remixStrip.id];
+          if (!processed) {
+            throw new Error('Selected strip is still processing.');
+          }
+          const packed = packProcessedToGridDataUrl(processed);
+          remixSource = {
+            mimeType: packed.mimeType,
+            base64: packed.base64,
+            originalPrompt: remixStrip.prompt || remixStrip.name,
+          };
+        }
+
         const result = await generateZoetropeStrip({
           prompt,
           referenceImage,
+          remixSource,
           settings,
           signal: controller.signal,
         });
 
+        const baseName = remixStrip
+          ? `${remixStrip.name} Remix`
+          : prompt;
         const newStrip: ZoetropeStrip = {
           id: `custom-${Date.now()}`,
-          name: prompt.slice(0, 42),
+          name: baseName.slice(0, 42),
           sourceUrl: result.dataUrl,
           layout: 'grid-4x3',
           isPreset: false,
-          prompt,
+          prompt: remixStrip
+            ? `${remixStrip.prompt || remixStrip.name} (${prompt})`
+            : prompt,
+          modelVersion: result.modelVersion,
           createdAt: Date.now(),
         };
 
@@ -259,7 +299,7 @@ export default function App() {
         }
       }
     },
-    [settings]
+    [processedMap, settings]
   );
 
   const handleUploadStripFile = useCallback(async (file: File) => {
@@ -384,6 +424,7 @@ export default function App() {
         onGenerateStrip={handleGenerateStrip}
         onCancelGeneration={handleCancelGeneration}
         onUploadStripFile={handleUploadStripFile}
+        onQuickSetStylePreset={handleQuickSetStylePreset}
         generationState={generationState}
         settings={settings}
         onOpenSettings={() => setSettingsOpen(true)}

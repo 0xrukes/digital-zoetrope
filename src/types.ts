@@ -3,6 +3,7 @@ export type LightingTheme = 'light' | 'dark';
 export type StripLayout = 'grid-4x3' | 'horizontal-12x1' | 'grid-6x2';
 export type ImageSizeOption = '1K' | '2K';
 export type StylePreset =
+  | 'match-reference'
   | 'woodcut'
   | 'ink-silhouette'
   | 'botanical-plate'
@@ -16,6 +17,7 @@ export interface ZoetropeStrip {
   isPreset: boolean;
   cellInset?: number;
   prompt?: string;
+  modelVersion?: string;
   createdAt: number;
 }
 

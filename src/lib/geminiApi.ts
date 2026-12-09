@@ -7,6 +7,8 @@ export const MODEL_PRESETS: ReadonlyArray<{ id: string; label: string }> = [
 ];
 
 const STYLE_DESCRIPTIONS: Record<StylePreset, string> = {
+  'match-reference':
+    'preserve the exact visual aesthetic, materials, textures, and color palette of the reference image (or use a crisp 3D studio render look if no reference is provided) against a clean uniform deep charcoal background (#141518) with soft studio lighting',
   woodcut:
     'cohesive vintage natural-history woodcut and copperplate etching illustration style with crisp ink cross-hatching and warm muted highlights against a textured deep charcoal night background (#111214)',
   'ink-silhouette':
@@ -22,7 +24,10 @@ export function buildZoetropePrompt(
   stylePreset: StylePreset,
   hasReferenceImage: boolean
 ): string {
-  const styleDesc = STYLE_DESCRIPTIONS[stylePreset];
+  const styleDesc =
+    stylePreset === 'match-reference' && hasReferenceImage
+      ? 'preserve the exact 3D, photographic, or illustrated aesthetic, character design, materials, and color palette of the provided reference image (do NOT convert it to a woodcut or sketch) against a clean uniform deep charcoal background (#141518) with soft studio lighting'
+      : STYLE_DESCRIPTIONS[stylePreset];
   const refNote = hasReferenceImage
     ? 'Use the provided reference image as the primary visual and character design guide, preserving its identity and palette across every frame. '
     : '';
@@ -37,6 +42,28 @@ export function buildZoetropePrompt(
     '- Maintain a locked fixed camera angle, identical horizon height, identical ground plane, and consistent subject scale across all 12 frames.',
     '- Seamless cyclical loop: frame 12 must transition smoothly and continuously back into frame 1 with clear progressive motion across every step.',
     `VISUAL STYLE: ${styleDesc}.`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+export function buildZoetropeRemixPrompt(
+  editInstructions: string,
+  originalPrompt?: string
+): string {
+  const origLine = originalPrompt?.trim()
+    ? `Original animation subject: ${originalPrompt.trim()}.`
+    : '';
+
+  return [
+    'Edit and refine the provided 4:3 12-frame zoetrope animation sprite sheet according to these instructions:',
+    editInstructions.trim(),
+    origLine,
+    'STRICT PRESERVATION & LAYOUT RULES:',
+    '- Preserve the subject identity, visual style, color palette, locked camera angle, ground plane, and scale unless explicitly asked to change them.',
+    '- Keep the exact 4 columns by 3 rows edge-to-edge grid of 12 equal square frames (row 1: frames 1-4, row 2: frames 5-8, row 3: frames 9-12).',
+    '- ZERO borders, ZERO dividing grid lines, ZERO margins, ZERO gutters, ZERO frame numbers, ZERO text.',
+    '- Ensure smooth progressive motion and a seamless cyclical loop where frame 12 transitions cleanly back into frame 1.',
   ]
     .filter(Boolean)
     .join('\n');
@@ -57,6 +84,7 @@ interface GeminiResponse {
     };
     finishReason?: string;
   }>;
+  modelVersion?: string;
   error?: {
     code?: number;
     message?: string;
@@ -64,13 +92,20 @@ interface GeminiResponse {
   };
 }
 
+export interface RemixSourceData {
+  mimeType: string;
+  base64: string;
+  originalPrompt?: string;
+}
+
 export async function generateZoetropeStrip(params: {
   prompt: string;
   referenceImage?: ReferenceImageData | null;
+  remixSource?: RemixSourceData | null;
   settings: AppSettings;
   signal?: AbortSignal;
-}): Promise<{ dataUrl: string; modelText?: string }> {
-  const { prompt, referenceImage, settings, signal } = params;
+}): Promise<{ dataUrl: string; modelText?: string; modelVersion: string }> {
+  const { prompt, referenceImage, remixSource, settings, signal } = params;
   const apiKey = settings.apiKey.trim();
 
   if (!apiKey) {
@@ -89,6 +124,15 @@ export async function generateZoetropeStrip(params: {
     | { inlineData: { mimeType: string; data: string } }
   > = [];
 
+  if (remixSource) {
+    parts.push({
+      inlineData: {
+        mimeType: remixSource.mimeType,
+        data: remixSource.base64,
+      },
+    });
+  }
+
   if (referenceImage) {
     parts.push({
       inlineData: {
@@ -99,7 +143,9 @@ export async function generateZoetropeStrip(params: {
   }
 
   parts.push({
-    text: buildZoetropePrompt(prompt, settings.stylePreset, Boolean(referenceImage)),
+    text: remixSource
+      ? buildZoetropeRemixPrompt(prompt, remixSource.originalPrompt)
+      : buildZoetropePrompt(prompt, settings.stylePreset, Boolean(referenceImage)),
   });
 
   // Note: Do NOT include temperature, topP, topK, or seed for gemini-nano-banana-3
@@ -160,5 +206,6 @@ export async function generateZoetropeStrip(params: {
   return {
     dataUrl: `data:${imagePart.mimeType};base64,${imagePart.data}`,
     modelText: modelText.trim() || undefined,
+    modelVersion: data?.modelVersion || modelId,
   };
 }
