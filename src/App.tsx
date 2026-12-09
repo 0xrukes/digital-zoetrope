@@ -26,6 +26,14 @@ import {
 
 const PRESET_STRIPS: ZoetropeStrip[] = [
   {
+    id: 'preset-huss',
+    name: 'Huss Huss Huss',
+    sourceUrl: '/strips/huss.jpg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    createdAt: 0,
+  },
+  {
     id: 'preset-trex',
     name: 'Striding T-Rex',
     sourceUrl: '/strips/trex.jpg',
@@ -88,7 +96,7 @@ export default function App() {
 
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [customStrips, setCustomStrips] = useState<ZoetropeStrip[]>([]);
-  const [activeStripId, setActiveStripId] = useState<string>('preset-trex');
+  const [activeStripId, setActiveStripId] = useState<string>('preset-huss');
   const [processedMap, setProcessedMap] = useState<
     Record<string, ProcessedStrip>
   >({});
@@ -254,7 +262,7 @@ export default function App() {
       await deleteCustomStrip(id);
       setCustomStrips((prev) => prev.filter((s) => s.id !== id));
       if (activeStripId === id) {
-        setActiveStripId('preset-trex');
+        setActiveStripId('preset-huss');
       }
     },
     [activeStripId]
