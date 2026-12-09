@@ -5,14 +5,20 @@ import {
   buildDrumAssembly,
   buildPedestalAssembly,
   createZoetropeMaterials,
+  DRUM_INNER_RADIUS,
+  STRIP_BOTTOM_Y,
+  STRIP_TOP_Y,
 } from './zoetropeGeometry';
 import { ProcessedStrip } from '../types';
+
+const STL_SCALE = 54;
 
 export interface PrintKitArtifacts {
   drumStl: Uint8Array;
   baseStl: Uint8Array;
   stripPngBytes: Uint8Array;
   stripPreviewDataUrl: string;
+  stripTiledSvg: string;
   diyDrumSvg: string;
   readmeTxt: string;
 }
@@ -105,6 +111,115 @@ function buildPrintableStripPng(processed: ProcessedStrip, title: string): {
   };
 }
 
+function sampleFrameBackgroundHex(frame: HTMLCanvasElement): string {
+  const ctx = frame.getContext('2d');
+  if (!ctx) return '#111214';
+  const w = frame.width;
+  const h = frame.height;
+  const corners = [
+    ctx.getImageData(0, 0, 1, 1).data,
+    ctx.getImageData(Math.max(0, w - 1), 0, 1, 1).data,
+    ctx.getImageData(0, Math.max(0, h - 1), 1, 1).data,
+    ctx.getImageData(Math.max(0, w - 1), Math.max(0, h - 1), 1, 1).data,
+  ];
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  for (const c of corners) {
+    r += c[0];
+    g += c[1];
+    b += c[2];
+  }
+  const toHex = (n: number) =>
+    Math.round(n / corners.length)
+      .toString(16)
+      .padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * Generates a true 1:1 millimeter tiled SVG sheet (270mm × 190mm, fits A4 & US Letter landscape)
+ * matched to the exact inner circumference and height of the exported STL drum.
+ */
+function buildTiledPrintableStripSvg(
+  processed: ProcessedStrip,
+  title: string
+): string {
+  const innerRadiusMm = (DRUM_INNER_RADIUS - 0.012) * STL_SCALE;
+  const totalLengthMm = 2 * Math.PI * innerRadiusMm;
+  const frameWMm = totalLengthMm / 12;
+  const stripHMm = (STRIP_TOP_Y - STRIP_BOTTOM_Y) * STL_SCALE;
+  const rowFrames = 4;
+  const rowWMm = frameWMm * rowFrames;
+  const glueTabWMm = 15;
+  const marginX = 18;
+  const startY = 30;
+  const rowPitchY = 45;
+  const safeTitle = title.replace(/[<>&"]/g, '');
+
+  const rowDefs = [
+    { startFrame: 0, label: 'FRAMES 1–4', joinLabel: 'JOIN TO FR 5' },
+    { startFrame: 4, label: 'FRAMES 5–8', joinLabel: 'JOIN TO FR 9' },
+    { startFrame: 8, label: 'FRAMES 9–12', joinLabel: 'JOIN TO FR 1' },
+  ];
+
+  const rowsSvg = rowDefs
+    .map((row, rowIdx) => {
+      const ry = startY + rowIdx * rowPitchY;
+      const cellsSvg: string[] = [];
+
+      for (let c = 0; c < rowFrames; c++) {
+        const frame = processed.frames[row.startFrame + c];
+        if (!frame) continue;
+        const cx = marginX + c * frameWMm;
+        const bgHex = sampleFrameBackgroundHex(frame);
+        const frameDataUrl = frame.toDataURL('image/png');
+        cellsSvg.push(
+          `<rect x="${cx.toFixed(2)}" y="${ry.toFixed(2)}" width="${frameWMm.toFixed(2)}" height="${stripHMm.toFixed(2)}" fill="${bgHex}" />`,
+          `<image href="${frameDataUrl}" x="${cx.toFixed(2)}" y="${ry.toFixed(2)}" width="${frameWMm.toFixed(2)}" height="${stripHMm.toFixed(2)}" preserveAspectRatio="xMidYMid meet" />`
+        );
+      }
+
+      const tabX = marginX + rowWMm;
+      const totalRowW = rowWMm + glueTabWMm;
+
+      return `
+  <text x="${marginX}" y="${(ry - 2.2).toFixed(2)}" font-family="system-ui, -apple-system, sans-serif" font-size="3.1" font-weight="600" fill="#444038">${row.label}</text>
+  ${cellsSvg.join('\n  ')}
+  <rect x="${tabX.toFixed(2)}" y="${ry.toFixed(2)}" width="${glueTabWMm}" height="${stripHMm.toFixed(2)}" fill="#ece6d6" />
+  <text x="${(tabX + glueTabWMm / 2).toFixed(2)}" y="${(ry + stripHMm / 2 + 1).toFixed(2)}" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="2.6" font-weight="600" fill="#5c4e2d">${row.joinLabel}</text>
+  <line x1="${tabX.toFixed(2)}" y1="${ry.toFixed(2)}" x2="${tabX.toFixed(2)}" y2="${(ry + stripHMm).toFixed(2)}" stroke="#8b7748" stroke-width="0.35" stroke-dasharray="1.5 1.2" />
+  <rect x="${marginX}" y="${ry.toFixed(2)}" width="${totalRowW.toFixed(2)}" height="${stripHMm.toFixed(2)}" fill="none" stroke="#181818" stroke-width="0.4" />`;
+    })
+    .join('\n');
+
+  const rulerY = 172;
+  const rulerTicks = [0, 10, 20, 30, 40, 50]
+    .map(
+      (mm) =>
+        `<line x1="${marginX + mm}" y1="${rulerY}" x2="${marginX + mm}" y2="${rulerY + 3.2}" stroke="#1d1b18" stroke-width="0.35" />` +
+        `<text x="${marginX + mm}" y="${rulerY + 6.4}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="2.4" fill="#4a463d">${mm}</text>`
+    )
+    .join('\n  ');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="270mm" height="190mm" viewBox="0 0 270 190">
+  <rect width="270" height="190" fill="#faf8f2" />
+  <text x="${marginX}" y="12.5" font-family="system-ui, -apple-system, sans-serif" font-size="4.6" font-weight="700" fill="#1d1b18">
+    DIGITAL ZOETROPE — 1:1 MM PRINT STRIP (${safeTitle.toUpperCase()})
+  </text>
+  <text x="${marginX}" y="18.2" font-family="system-ui, -apple-system, sans-serif" font-size="3.1" fill="#5b5446">
+    Matched to 3D STL drum inner wall: ${totalLengthMm.toFixed(1)} mm total (${frameWMm.toFixed(1)} mm/frame) × ${stripHMm.toFixed(1)} mm tall. Print at 100% scale on A4 or US Letter landscape.
+  </text>
+  ${rowsSvg}
+  <line x1="${marginX}" y1="${rulerY}" x2="${marginX + 50}" y2="${rulerY}" stroke="#1d1b18" stroke-width="0.45" />
+  ${rulerTicks}
+  <text x="${marginX + 55}" y="${rulerY + 2.5}" font-family="system-ui, -apple-system, sans-serif" font-size="2.9" font-weight="600" fill="#333029">
+    50 mm CALIBRATION BAR — Verify with ruler after printing (100% scale, no fit-to-page)
+  </text>
+</svg>`;
+}
+
 /**
  * Generates an A3/Tabloid printable SVG paper drum template with 12 viewing slits,
  * bottom fold tabs, and assembly instructions.
@@ -171,10 +286,9 @@ export function generatePrintKitArtifacts(
   const pedestalGroup = buildPedestalAssembly(materials);
 
   // Scale ~54x so 1.85m model unit becomes ~100mm radius (200mm printable diameter)
-  const stlScale = 54;
-  drumGroup.scale.setScalar(stlScale);
+  drumGroup.scale.setScalar(STL_SCALE);
   drumGroup.updateMatrixWorld(true);
-  pedestalGroup.scale.setScalar(stlScale);
+  pedestalGroup.scale.setScalar(STL_SCALE);
   pedestalGroup.updateMatrixWorld(true);
 
   const exporter = new STLExporter();
@@ -200,7 +314,11 @@ export function generatePrintKitArtifacts(
   const { bytes: stripPngBytes, dataUrl: stripPreviewDataUrl } =
     buildPrintableStripPng(processed, stripTitle);
 
+  const stripTiledSvg = buildTiledPrintableStripSvg(processed, stripTitle);
   const diyDrumSvg = buildDiyPaperDrumSvg(stripTitle);
+
+  const totalMm = (2 * Math.PI * (DRUM_INNER_RADIUS - 0.012) * STL_SCALE).toFixed(1);
+  const heightMm = ((STRIP_TOP_Y - STRIP_BOTTOM_Y) * STL_SCALE).toFixed(1);
 
   const readmeTxt = [
     'DIGITAL ZOETROPE — 3D & DIY PRINT KIT',
@@ -209,15 +327,16 @@ export function generatePrintKitArtifacts(
     `Active Animation: ${stripTitle}`,
     '',
     'Contents:',
-    '1. zoetrope-drum.stl     - 12-slit rotating drum (~200mm outer diameter). Print in matte black PLA/PETG.',
-    '2. zoetrope-base.stl     - Turned pedestal base. Print in dark wood-fill PLA or walnut brown filament.',
-    '3. animation-strip.png   - High-resolution 12-frame strip sized to fit inside the lower drum wall.',
-    '4. diy-paper-drum.svg    - Printable cardstock zoetrope drum template if you do not have a 3D printer.',
+    '1. zoetrope-drum.stl             - 12-slit rotating drum (~200mm outer diameter). Print in matte black PLA/PETG.',
+    '2. zoetrope-base.stl             - Turned pedestal stand. Print in dark wood-fill PLA or walnut brown filament.',
+    '3. animation-strip.png           - High-resolution 12-frame strip sized to fit inside the lower drum wall.',
+    `4. animation-strip-1to1-print.svg - True 1:1 mm tiled A4/Letter SVG (${totalMm}mm × ${heightMm}mm) matched to the STL drum.`,
+    '5. diy-paper-drum.svg            - Printable cardstock zoetrope drum template if you do not have a 3D printer.',
     '',
     'Assembly Tips:',
-    '- Print animation-strip.png at 100% scale (or scale width to match your drum inner circumference).',
-    '- Cut along the solid border, curl the strip inward so frames face the center, and overlap the glue tab.',
-    '- Spin clockwise or counter-clockwise and peer horizontally through the passing slits!',
+    '- For the 3D-printed drum, print animation-strip-1to1-print.svg at 100% scale (verify the 50mm bar), cut the 3 segments, and join tabs.',
+    '- Alternatively print animation-strip.png scaled to match your drum inner circumference.',
+    '- Curl the strip inward so frames face the center, overlap the glue tab, spin, and peer through the passing slits!',
   ].join('\n');
 
   return {
@@ -225,6 +344,7 @@ export function generatePrintKitArtifacts(
     baseStl,
     stripPngBytes,
     stripPreviewDataUrl,
+    stripTiledSvg,
     diyDrumSvg,
     readmeTxt,
   };
@@ -258,6 +378,7 @@ export function downloadCompletePrintKitZip(
     'zoetrope-drum.stl': artifacts.drumStl,
     'zoetrope-base.stl': artifacts.baseStl,
     'animation-strip.png': artifacts.stripPngBytes,
+    'animation-strip-1to1-print.svg': encoder.encode(artifacts.stripTiledSvg),
     'diy-paper-drum.svg': encoder.encode(artifacts.diyDrumSvg),
     'README.txt': encoder.encode(artifacts.readmeTxt),
   });

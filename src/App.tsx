@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Film, Lightbulb } from 'lucide-react';
 import { ZoetropeCanvas3D } from './components/ZoetropeCanvas3D';
 import { MotionPreview2D } from './components/MotionPreview2D';
 import { DrawerPanel } from './components/DrawerPanel';
 import { SettingsModal } from './components/SettingsModal';
-import { PrintKitModal } from './components/PrintKitModal';
 import { generateZoetropeStrip } from './lib/geminiApi';
 import { fileToDataUrl, processStripImage } from './lib/stripProcessor';
 import {
@@ -23,6 +22,12 @@ import {
   ViewMode,
   ZoetropeStrip,
 } from './types';
+
+const PrintKitModal = lazy(() =>
+  import('./components/PrintKitModal').then((m) => ({
+    default: m.PrintKitModal,
+  }))
+);
 
 const PRESET_STRIPS: ZoetropeStrip[] = [
   {
@@ -105,6 +110,9 @@ export default function App() {
   });
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const processedCacheRef = useRef<
+    Map<string, { key: string; value: ProcessedStrip }>
+  >(new Map());
 
   const allStrips = useMemo(
     () => [...PRESET_STRIPS, ...customStrips],
@@ -124,24 +132,42 @@ export default function App() {
     };
   }, []);
 
-  // Process all strips into 12-frame canvases and seamless horizontal strips
+  // Process strips incrementally with per-strip caching so adding/deleting never flickers existing strips
   useEffect(() => {
     let cancelled = false;
 
     const processAll = async () => {
+      const cache = processedCacheRef.current;
+      const activeIds = new Set(allStrips.map((s) => s.id));
+      for (const cachedId of cache.keys()) {
+        if (!activeIds.has(cachedId)) {
+          cache.delete(cachedId);
+        }
+      }
+
       const nextEntries = await Promise.all(
         allStrips.map(async (strip) => {
+          const inset =
+            typeof strip.cellInset === 'number'
+              ? strip.cellInset
+              : settings.cellInset;
+          const cacheKey = `${strip.id}|${strip.sourceUrl.length}:${strip.sourceUrl.slice(
+            0,
+            64
+          )}|${strip.layout ?? 'auto'}|${inset}`;
+          const cached = cache.get(strip.id);
+          if (cached && cached.key === cacheKey) {
+            return [strip.id, cached.value] as const;
+          }
+
           try {
-            const inset =
-              typeof strip.cellInset === 'number'
-                ? strip.cellInset
-                : settings.cellInset;
             const processed = await processStripImage(
               strip.id,
               strip.sourceUrl,
               strip.layout,
               inset
             );
+            cache.set(strip.id, { key: cacheKey, value: processed });
             return [strip.id, processed] as const;
           } catch (err) {
             console.error(`Failed to process strip ${strip.id}:`, err);
@@ -434,12 +460,14 @@ export default function App() {
       )}
 
       {printKitOpen && (
-        <PrintKitModal
-          isOpen={printKitOpen}
-          activeStrip={activeStrip}
-          processedStrip={activeProcessedStrip}
-          onClose={() => setPrintKitOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <PrintKitModal
+            isOpen={printKitOpen}
+            activeStrip={activeStrip}
+            processedStrip={activeProcessedStrip}
+            onClose={() => setPrintKitOpen(false)}
+          />
+        </Suspense>
       )}
     </main>
   );
