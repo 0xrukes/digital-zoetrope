@@ -1,12 +1,18 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Film, Lightbulb } from 'lucide-react';
-import { ZoetropeCanvas3D } from './components/ZoetropeCanvas3D';
+import { DragEvent, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Eye, Film, Lightbulb, Upload } from 'lucide-react';
+import { CameraPreset, ZoetropeCanvas3D } from './components/ZoetropeCanvas3D';
 import { MotionPreview2D } from './components/MotionPreview2D';
 import { DrawerPanel } from './components/DrawerPanel';
 import { SettingsModal } from './components/SettingsModal';
-import { PrintKitModal } from './components/PrintKitModal';
+import { StripCropDraft, StripCropModal } from './components/StripCropModal';
 import { generateZoetropeStrip } from './lib/geminiApi';
-import { fileToDataUrl, processStripImage } from './lib/stripProcessor';
+import {
+  detectLayout,
+  fileToDataUrl,
+  loadImageElement,
+  packProcessedToGridDataUrl,
+  processStripImage,
+} from './lib/stripProcessor';
 import {
   deleteCustomStrip,
   loadCustomStrips,
@@ -20,9 +26,16 @@ import {
   LightingTheme,
   ProcessedStrip,
   ReferenceImageData,
+  StylePreset,
   ViewMode,
   ZoetropeStrip,
 } from './types';
+
+const PrintKitModal = lazy(() =>
+  import('./components/PrintKitModal').then((m) => ({
+    default: m.PrintKitModal,
+  }))
+);
 
 const PRESET_STRIPS: ZoetropeStrip[] = [
   {
@@ -90,9 +103,20 @@ export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('3d');
   const [lightingTheme, setLightingTheme] = useState<LightingTheme>('light');
   const [speed, setSpeed] = useState<number>(0.42);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isReversed, setIsReversed] = useState<boolean>(false);
+  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('overview');
+  const [manualFrameIndex, setManualFrameIndex] = useState<number>(0);
+  const [stepTrigger, setStepTrigger] = useState<{ seq: number; delta: number }>({
+    seq: 0,
+    delta: 0,
+  });
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [printKitOpen, setPrintKitOpen] = useState<boolean>(false);
+  const [cropDraft, setCropDraft] = useState<StripCropDraft | null>(null);
+  const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
+  const dragDepthRef = useRef<number>(0);
 
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [customStrips, setCustomStrips] = useState<ZoetropeStrip[]>([]);
@@ -105,6 +129,9 @@ export default function App() {
   });
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const processedCacheRef = useRef<
+    Map<string, { key: string; value: ProcessedStrip }>
+  >(new Map());
 
   const allStrips = useMemo(
     () => [...PRESET_STRIPS, ...customStrips],
@@ -124,24 +151,42 @@ export default function App() {
     };
   }, []);
 
-  // Process all strips into 12-frame canvases and seamless horizontal strips
+  // Process strips incrementally with per-strip caching so adding/deleting never flickers existing strips
   useEffect(() => {
     let cancelled = false;
 
     const processAll = async () => {
+      const cache = processedCacheRef.current;
+      const activeIds = new Set(allStrips.map((s) => s.id));
+      for (const cachedId of cache.keys()) {
+        if (!activeIds.has(cachedId)) {
+          cache.delete(cachedId);
+        }
+      }
+
       const nextEntries = await Promise.all(
         allStrips.map(async (strip) => {
+          const inset =
+            typeof strip.cellInset === 'number'
+              ? strip.cellInset
+              : settings.cellInset;
+          const cacheKey = `${strip.id}|${strip.sourceUrl.length}:${strip.sourceUrl.slice(
+            0,
+            64
+          )}|${strip.layout ?? 'auto'}|${inset}`;
+          const cached = cache.get(strip.id);
+          if (cached && cached.key === cacheKey) {
+            return [strip.id, cached.value] as const;
+          }
+
           try {
-            const inset =
-              typeof strip.cellInset === 'number'
-                ? strip.cellInset
-                : settings.cellInset;
             const processed = await processStripImage(
               strip.id,
               strip.sourceUrl,
               strip.layout,
               inset
             );
+            cache.set(strip.id, { key: cacheKey, value: processed });
             return [strip.id, processed] as const;
           } catch (err) {
             console.error(`Failed to process strip ${strip.id}:`, err);
@@ -180,6 +225,14 @@ export default function App() {
     saveSettings(next);
   }, []);
 
+  const handleQuickSetStylePreset = useCallback((preset: StylePreset) => {
+    setSettings((prev) => {
+      const next = { ...prev, stylePreset: preset };
+      saveSettings(next);
+      return next;
+    });
+  }, []);
+
   const handleCancelGeneration = useCallback(() => {
     abortControllerRef.current?.abort();
     abortControllerRef.current = null;
@@ -187,7 +240,11 @@ export default function App() {
   }, []);
 
   const handleGenerateStrip = useCallback(
-    async (prompt: string, referenceImage: ReferenceImageData | null) => {
+    async (
+      prompt: string,
+      referenceImage: ReferenceImageData | null,
+      remixStrip?: ZoetropeStrip | null
+    ) => {
       abortControllerRef.current?.abort();
       const controller = new AbortController();
       abortControllerRef.current = controller;
@@ -195,20 +252,43 @@ export default function App() {
       setGenerationState({ status: 'generating' });
 
       try {
+        let remixSource:
+          | { mimeType: string; base64: string; originalPrompt?: string }
+          | undefined;
+        if (remixStrip) {
+          const processed = processedMap[remixStrip.id];
+          if (!processed) {
+            throw new Error('Selected strip is still processing.');
+          }
+          const packed = packProcessedToGridDataUrl(processed);
+          remixSource = {
+            mimeType: packed.mimeType,
+            base64: packed.base64,
+            originalPrompt: remixStrip.prompt || remixStrip.name,
+          };
+        }
+
         const result = await generateZoetropeStrip({
           prompt,
           referenceImage,
+          remixSource,
           settings,
           signal: controller.signal,
         });
 
+        const baseName = remixStrip
+          ? `${remixStrip.name} Remix`
+          : prompt;
         const newStrip: ZoetropeStrip = {
           id: `custom-${Date.now()}`,
-          name: prompt.slice(0, 42),
+          name: baseName.slice(0, 42),
           sourceUrl: result.dataUrl,
           layout: 'grid-4x3',
           isPreset: false,
-          prompt,
+          prompt: remixStrip
+            ? `${remixStrip.prompt || remixStrip.name} (${prompt})`
+            : prompt,
+          modelVersion: result.modelVersion,
           createdAt: Date.now(),
         };
 
@@ -233,29 +313,123 @@ export default function App() {
         }
       }
     },
-    [settings]
+    [processedMap, settings]
   );
 
-  const handleUploadStripFile = useCallback(async (file: File) => {
-    try {
-      const { dataUrl } = await fileToDataUrl(file);
-      const newStrip: ZoetropeStrip = {
-        id: `upload-${Date.now()}`,
-        name: file.name.replace(/\.[^.]+$/, '') || 'Uploaded Strip',
-        sourceUrl: dataUrl,
-        isPreset: false,
-        createdAt: Date.now(),
-      };
-      await saveCustomStrip(newStrip);
-      setCustomStrips((prev) => [newStrip, ...prev]);
-      setActiveStripId(newStrip.id);
-      setGenerationState({ status: 'idle' });
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Could not load uploaded strip.';
-      setGenerationState({ status: 'error', message });
+  const handleUploadStripFile = useCallback(
+    async (file: File) => {
+      try {
+        const { dataUrl } = await fileToDataUrl(file);
+        const img = await loadImageElement(dataUrl);
+        const detected = detectLayout(
+          img.naturalWidth || img.width,
+          img.naturalHeight || img.height
+        );
+        setCropDraft({
+          name: file.name.replace(/\.[^.]+$/, '') || 'Uploaded Strip',
+          sourceUrl: dataUrl,
+          layout: detected,
+          cellInset: settings.cellInset,
+        });
+        setGenerationState({ status: 'idle' });
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : 'Could not load uploaded strip.';
+        setGenerationState({ status: 'error', message });
+      }
+    },
+    [settings.cellInset]
+  );
+
+  const handleEditStripCrop = useCallback(
+    (strip: ZoetropeStrip) => {
+      setCropDraft({
+        existingStripId: strip.id,
+        name: strip.name,
+        sourceUrl: strip.sourceUrl,
+        layout: strip.layout ?? 'grid-4x3',
+        cellInset:
+          typeof strip.cellInset === 'number'
+            ? strip.cellInset
+            : settings.cellInset,
+      });
+    },
+    [settings.cellInset]
+  );
+
+  const handleConfirmStripCrop = useCallback(async (draft: StripCropDraft) => {
+    if (draft.existingStripId) {
+      let updatedStrip: ZoetropeStrip | null = null;
+      setCustomStrips((prev) =>
+        prev.map((s) => {
+          if (s.id !== draft.existingStripId) return s;
+          updatedStrip = {
+            ...s,
+            name: draft.name,
+            layout: draft.layout,
+            cellInset: draft.cellInset,
+          };
+          return updatedStrip;
+        })
+      );
+      if (updatedStrip) {
+        await saveCustomStrip(updatedStrip);
+      }
+      setCropDraft(null);
+      return;
+    }
+
+    const newStrip: ZoetropeStrip = {
+      id: `upload-${Date.now()}`,
+      name: draft.name,
+      sourceUrl: draft.sourceUrl,
+      layout: draft.layout,
+      cellInset: draft.cellInset,
+      isPreset: false,
+      createdAt: Date.now(),
+    };
+    await saveCustomStrip(newStrip);
+    setCustomStrips((prev) => [newStrip, ...prev]);
+    setActiveStripId(newStrip.id);
+    setCropDraft(null);
+  }, []);
+
+  const handleDragEnter = useCallback((e: DragEvent<HTMLElement>) => {
+    if (!Array.from(e.dataTransfer.types).includes('Files')) return;
+    e.preventDefault();
+    dragDepthRef.current += 1;
+    setIsDraggingFile(true);
+  }, []);
+
+  const handleDragOver = useCallback((e: DragEvent<HTMLElement>) => {
+    if (!Array.from(e.dataTransfer.types).includes('Files')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  }, []);
+
+  const handleDragLeave = useCallback((e: DragEvent<HTMLElement>) => {
+    if (!Array.from(e.dataTransfer.types).includes('Files')) return;
+    e.preventDefault();
+    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
+    if (dragDepthRef.current === 0) {
+      setIsDraggingFile(false);
     }
   }, []);
+
+  const handleDrop = useCallback(
+    (e: DragEvent<HTMLElement>) => {
+      e.preventDefault();
+      dragDepthRef.current = 0;
+      setIsDraggingFile(false);
+      const file = Array.from(e.dataTransfer.files).find((f) =>
+        f.type.startsWith('image/')
+      );
+      if (file) {
+        handleUploadStripFile(file);
+      }
+    },
+    [handleUploadStripFile]
+  );
 
   const handleDeleteCustomStrip = useCallback(
     async (id: string) => {
@@ -268,47 +442,169 @@ export default function App() {
     [activeStripId]
   );
 
+  const handleTogglePlay = useCallback(() => {
+    setIsPlaying((p) => {
+      if (!p && speed <= 0.001) {
+        setSpeed(0.42);
+      }
+      return !p;
+    });
+  }, [speed]);
+
+  const handleToggleReverse = useCallback(() => {
+    setIsReversed((r) => !r);
+  }, []);
+
+  const handleStepFrame = useCallback((delta: number) => {
+    setIsPlaying(false);
+    setManualFrameIndex((prev) => (((prev + delta) % 12) + 12) % 12);
+    setStepTrigger((prev) => ({ seq: prev.seq + 1, delta }));
+  }, []);
+
+  const handleSwitchViewMode = useCallback((next: ViewMode) => {
+    setViewMode(next);
+    if (next === '2d' && typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setDrawerOpen(false);
+    }
+  }, []);
+
+  // Global keyboard shortcuts (Space, Left/Right, R, 2/3, Esc)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (settingsOpen || printKitOpen || cropDraft) {
+        if (e.key === 'Escape') {
+          setSettingsOpen(false);
+          setPrintKitOpen(false);
+          setCropDraft(null);
+        }
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        handleTogglePlay();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handleStepFrame(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleStepFrame(1);
+      } else if (e.key === 'r' || e.key === 'R') {
+        handleToggleReverse();
+      } else if (e.key === '2') {
+        handleSwitchViewMode('2d');
+      } else if (e.key === '3') {
+        handleSwitchViewMode('3d');
+      } else if (e.key === 'Escape' && drawerOpen) {
+        setDrawerOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    cropDraft,
+    drawerOpen,
+    handleStepFrame,
+    handleSwitchViewMode,
+    handleTogglePlay,
+    handleToggleReverse,
+    printKitOpen,
+    settingsOpen,
+  ]);
+
   const isLight3D = viewMode === '3d' && lightingTheme === 'light';
   const sliderPct = Math.round(speed * 100);
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden select-none">
-      {/* Main Viewport: 3D Zoetrope or 2D Looping Motion Preview */}
-      {viewMode === '3d' ? (
-        <ZoetropeCanvas3D
-          processedStrip={activeProcessedStrip}
-          speed={speed}
-          lightingTheme={lightingTheme}
-          strobeSync={settings.strobeSync}
-        />
-      ) : (
+    <main
+      className="relative w-screen h-screen overflow-hidden select-none"
+      onDragEnter={handleDragEnter}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
+      {/* Keep 3D Zoetrope mounted so toggling 3D/2D is instant; RAF pauses while hidden */}
+      <ZoetropeCanvas3D
+        processedStrip={activeProcessedStrip}
+        speed={speed}
+        lightingTheme={lightingTheme}
+        strobeSync={settings.strobeSync}
+        isActive={viewMode === '3d'}
+        isPlaying={isPlaying}
+        isReversed={isReversed}
+        cameraPreset={cameraPreset}
+        stepTrigger={stepTrigger}
+      />
+
+      {/* 2D Looping Motion Preview */}
+      {viewMode === '2d' && (
         <MotionPreview2D
           processedStrip={activeProcessedStrip}
           speed={speed}
+          isPlaying={isPlaying}
+          isReversed={isReversed}
+          manualFrameIndex={manualFrameIndex}
+          stripName={activeStrip?.name ?? 'strip'}
         />
       )}
 
-      {/* Top-Left: Lightbulb (Studio vs. Theater mode, hidden in 2D preview) */}
+      {/* Top-Left: Lightbulb & Peephole Camera Toggle (hidden in 2D preview) */}
       {viewMode === '3d' && (
-        <button
-          type="button"
-          onClick={() =>
-            setLightingTheme((t) => (t === 'light' ? 'dark' : 'light'))
-          }
-          title={
-            lightingTheme === 'light'
-              ? 'Switch to Theater Dark mode'
-              : 'Switch to Studio Light mode'
-          }
-          aria-label="Toggle studio lighting"
-          className={`fixed top-5 left-5 z-30 w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
-            isLight3D
-              ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
-              : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
-          }`}
-        >
-          <Lightbulb className="w-4 h-4 stroke-[1.7]" />
-        </button>
+        <div className="fixed top-5 left-5 z-30 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              setLightingTheme((t) => (t === 'light' ? 'dark' : 'light'))
+            }
+            title={
+              lightingTheme === 'light'
+                ? 'Switch to Theater Dark mode'
+                : 'Switch to Studio Light mode'
+            }
+            aria-label="Toggle studio lighting"
+            className={`w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
+              isLight3D
+                ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+                : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+            }`}
+          >
+            <Lightbulb className="w-4 h-4 stroke-[1.7]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setCameraPreset((c) => (c === 'overview' ? 'peephole' : 'overview'))
+            }
+            title={
+              cameraPreset === 'overview'
+                ? 'Peephole view (look through viewing slits)'
+                : 'Return to Overview camera'
+            }
+            aria-label="Toggle peephole camera view"
+            className={`w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
+              cameraPreset === 'peephole'
+                ? 'bg-[#d4b46a] border-[#d4b46a] text-[#161512]'
+                : isLight3D
+                ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+                : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+            }`}
+          >
+            <Eye className="w-4 h-4 stroke-[1.7]" />
+          </button>
+        </div>
       )}
 
       {/* Top-Center: Minimal Playback Speed Slider (no numbers or +/- labels) */}
@@ -353,11 +649,18 @@ export default function App() {
         strips={allStrips}
         processedMap={processedMap}
         activeStripId={activeStrip?.id ?? ''}
-        onSelectStrip={(id) => setActiveStripId(id)}
+        onSelectStrip={(id) => {
+          setActiveStripId(id);
+          if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setDrawerOpen(false);
+          }
+        }}
         onDeleteCustomStrip={handleDeleteCustomStrip}
         onGenerateStrip={handleGenerateStrip}
         onCancelGeneration={handleCancelGeneration}
         onUploadStripFile={handleUploadStripFile}
+        onEditStripCrop={handleEditStripCrop}
+        onQuickSetStylePreset={handleQuickSetStylePreset}
         generationState={generationState}
         settings={settings}
         onOpenSettings={() => setSettingsOpen(true)}
@@ -368,7 +671,7 @@ export default function App() {
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5">
         <button
           type="button"
-          onClick={() => setViewMode((m) => (m === '3d' ? '2d' : '3d'))}
+          onClick={() => handleSwitchViewMode(viewMode === '3d' ? '2d' : '3d')}
           title={
             viewMode === '3d'
               ? 'Switch to 2D looping motion preview'
@@ -434,12 +737,37 @@ export default function App() {
       )}
 
       {printKitOpen && (
-        <PrintKitModal
-          isOpen={printKitOpen}
-          activeStrip={activeStrip}
-          processedStrip={activeProcessedStrip}
-          onClose={() => setPrintKitOpen(false)}
+        <Suspense fallback={null}>
+          <PrintKitModal
+            isOpen={printKitOpen}
+            activeStrip={activeStrip}
+            processedStrip={activeProcessedStrip}
+            onClose={() => setPrintKitOpen(false)}
+          />
+        </Suspense>
+      )}
+
+      {cropDraft && (
+        <StripCropModal
+          isOpen={Boolean(cropDraft)}
+          initialDraft={cropDraft}
+          onConfirm={handleConfirmStripCrop}
+          onClose={() => setCropDraft(null)}
         />
+      )}
+
+      {isDraggingFile && (
+        <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div className="rounded-2xl border-2 border-dashed border-[#d4b46a]/80 bg-[#161614]/90 px-8 py-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
+            <Upload className="w-7 h-7 text-[#d4b46a] mx-auto mb-2" />
+            <p className="text-sm font-medium text-stone-100">
+              Drop 12-frame sprite sheet to import
+            </p>
+            <p className="text-[11px] text-stone-400 mt-1">
+              Supports 4×3, 6×2, or 12×1 images with live grid alignment
+            </p>
+          </div>
+        </div>
       )}
     </main>
   );

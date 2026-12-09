@@ -11,6 +11,7 @@ interface SettingsModalProps {
 }
 
 const STYLE_OPTIONS: ReadonlyArray<{ id: StylePreset; label: string }> = [
+  { id: 'match-reference', label: 'Match Reference / 3D Studio' },
   { id: 'woodcut', label: 'Vintage Woodcut Etching' },
   { id: 'ink-silhouette', label: 'Victorian Ink Silhouette' },
   { id: 'botanical-plate', label: 'Natural-History Lithograph' },

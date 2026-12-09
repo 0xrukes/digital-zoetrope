@@ -161,6 +161,33 @@ export function PrintKitModal({
               <div className="flex items-center gap-2.5">
                 <Scissors className="w-4 h-4 text-[#d4b46a]" />
                 <div>
+                  <div className="font-medium text-stone-200">
+                    animation-strip-1to1-print.svg
+                  </div>
+                  <div className="text-[11px] text-stone-500">
+                    True 1:1 mm tiled A4/Letter strip (596.5mm × 33.5mm + 50mm bar)
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  triggerFileDownload(
+                    artifacts.stripTiledSvg,
+                    `animation-strip-1to1-${slug}.svg`,
+                    'image/svg+xml'
+                  )
+                }
+                className="text-[11px] text-[#e6cfa0] hover:underline"
+              >
+                Download
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07]">
+              <div className="flex items-center gap-2.5">
+                <Scissors className="w-4 h-4 text-[#d4b46a]" />
+                <div>
                   <div className="font-medium text-stone-200">diy-paper-drum.svg</div>
                   <div className="text-[11px] text-stone-500">
                     Printable cardstock slit template (no 3D printer needed)
