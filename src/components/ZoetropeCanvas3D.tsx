@@ -10,11 +10,23 @@ import {
 } from '../lib/zoetropeGeometry';
 import { LightingTheme, ProcessedStrip } from '../types';
 
+export type CameraPreset = 'overview' | 'peephole';
+
+const OVERVIEW_POS = new THREE.Vector3(0, 2.45, 6.25);
+const OVERVIEW_TARGET = new THREE.Vector3(0, 0.85, 0);
+// Eye-level at the front viewing slit looking across to the opposite inner strip wall
+const PEEPHOLE_POS = new THREE.Vector3(0, 1.58, 2.85);
+const PEEPHOLE_TARGET = new THREE.Vector3(0, 1.06, -1.2);
+
 interface ZoetropeCanvas3DProps {
   processedStrip: ProcessedStrip | null;
   speed: number;
   lightingTheme: LightingTheme;
   strobeSync: boolean;
+  isPlaying: boolean;
+  isReversed: boolean;
+  cameraPreset: CameraPreset;
+  stepTrigger: { seq: number; delta: number };
 }
 
 export function ZoetropeCanvas3D({
@@ -22,16 +34,28 @@ export function ZoetropeCanvas3D({
   speed,
   lightingTheme,
   strobeSync,
+  isPlaying,
+  isReversed,
+  cameraPreset,
+  stepTrigger,
 }: ZoetropeCanvas3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const speedRef = useRef(speed);
   const strobeRef = useRef(strobeSync);
+  const isPlayingRef = useRef(isPlaying);
+  const isReversedRef = useRef(isReversed);
+  const continuousAngleRef = useRef(0);
+  const manualVelocityRef = useRef(0);
 
   speedRef.current = speed;
   strobeRef.current = strobeSync;
+  isPlayingRef.current = isPlaying;
+  isReversedRef.current = isReversed;
 
   const sceneRefs = useRef<{
     scene: THREE.Scene;
+    camera: THREE.PerspectiveCamera;
+    controls: OrbitControls;
     renderer: THREE.WebGLRenderer;
     stripMaterial: THREE.MeshStandardMaterial | null;
     currentStripTexture: THREE.CanvasTexture | null;
@@ -42,6 +66,8 @@ export function ZoetropeCanvas3D({
     shadowFloor: THREE.Mesh;
     shadowMat: THREE.ShadowMaterial;
     darkFloorMat: THREE.MeshStandardMaterial;
+    cameraGoalPos: THREE.Vector3 | null;
+    cameraGoalTarget: THREE.Vector3 | null;
   } | null>(null);
 
   useEffect(() => {
@@ -76,18 +102,26 @@ export function ZoetropeCanvas3D({
     pmremGenerator.dispose();
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 60);
-    camera.position.set(0, 2.45, 6.25);
+    camera.position.copy(OVERVIEW_POS);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
-    controls.minDistance = 2.6;
+    controls.minDistance = 2.1;
     controls.maxDistance = 9.2;
     controls.minPolarAngle = 0.34;
     controls.maxPolarAngle = 1.56;
-    controls.target.set(0, 0.85, 0);
+    controls.target.copy(OVERVIEW_TARGET);
     controls.update();
+
+    const cancelCameraLerp = () => {
+      if (sceneRefs.current) {
+        sceneRefs.current.cameraGoalPos = null;
+        sceneRefs.current.cameraGoalTarget = null;
+      }
+    };
+    controls.addEventListener('start', cancelCameraLerp);
 
     // Lighting rig
     const ambientLight = new THREE.AmbientLight(0xfff8eb, 0.65);
@@ -146,6 +180,8 @@ export function ZoetropeCanvas3D({
 
     sceneRefs.current = {
       scene,
+      camera,
+      controls,
       renderer,
       stripMaterial,
       currentStripTexture: null,
@@ -156,7 +192,59 @@ export function ZoetropeCanvas3D({
       shadowFloor,
       shadowMat,
       darkFloorMat,
+      cameraGoalPos: null,
+      cameraGoalTarget: null,
     };
+
+    // Manual drum spin physics when paused or speed is 0
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let draggingDrum = false;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (isPlayingRef.current && speedRef.current > 0.001) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObject(drumGroup, true);
+      if (hits.length > 0) {
+        draggingDrum = true;
+        controls.enabled = false;
+        lastPointerX = e.clientX;
+        lastPointerTime = performance.now();
+        manualVelocityRef.current = 0;
+        e.stopPropagation();
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!draggingDrum) return;
+      const now = performance.now();
+      const dtSec = Math.max(0.004, (now - lastPointerTime) / 1000);
+      const dx = e.clientX - lastPointerX;
+      const deltaAngle = dx * 0.008;
+      continuousAngleRef.current += deltaAngle;
+      manualVelocityRef.current = Math.max(
+        -14,
+        Math.min(14, deltaAngle / dtSec)
+      );
+      lastPointerX = e.clientX;
+      lastPointerTime = now;
+    };
+
+    const onPointerUp = () => {
+      if (!draggingDrum) return;
+      draggingDrum = false;
+      controls.enabled = true;
+    };
+
+    renderer.domElement.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
 
     const handleResize = () => {
       if (!container) return;
@@ -170,7 +258,6 @@ export function ZoetropeCanvas3D({
 
     let rafId = 0;
     let lastTime = performance.now();
-    let continuousAngle = 0;
 
     const animate = (now: number) => {
       rafId = requestAnimationFrame(animate);
@@ -178,15 +265,44 @@ export function ZoetropeCanvas3D({
       lastTime = now;
 
       const s = speedRef.current;
-      const fps = s <= 0.001 ? 0 : 2 + s * 22;
-      const omega = (fps / 12) * Math.PI * 2;
-      continuousAngle += omega * dt;
+      const playing = isPlayingRef.current && s > 0.001;
+      const fps = playing ? 2 + s * 22 : 0;
 
-      if (strobeRef.current && fps > 0) {
+      if (playing) {
+        const dir = isReversedRef.current ? -1 : 1;
+        const omega = (fps / 12) * Math.PI * 2 * dir;
+        continuousAngleRef.current += omega * dt;
+        manualVelocityRef.current = 0;
+      } else if (!draggingDrum && Math.abs(manualVelocityRef.current) > 0.001) {
+        continuousAngleRef.current += manualVelocityRef.current * dt;
+        manualVelocityRef.current *= Math.exp(-2.4 * dt);
+        if (Math.abs(manualVelocityRef.current) <= 0.001) {
+          manualVelocityRef.current = 0;
+        }
+      }
+
+      if (strobeRef.current && playing) {
         const step = (Math.PI * 2) / 12;
-        drumGroup.rotation.y = Math.floor(continuousAngle / step) * step;
+        drumGroup.rotation.y =
+          Math.floor(continuousAngleRef.current / step) * step;
       } else {
-        drumGroup.rotation.y = continuousAngle;
+        drumGroup.rotation.y = continuousAngleRef.current;
+      }
+
+      const refs = sceneRefs.current;
+      if (refs?.cameraGoalPos && refs.cameraGoalTarget) {
+        const alpha = 1 - Math.exp(-7 * dt);
+        camera.position.lerp(refs.cameraGoalPos, alpha);
+        controls.target.lerp(refs.cameraGoalTarget, alpha);
+        if (
+          camera.position.distanceToSquared(refs.cameraGoalPos) < 0.0004 &&
+          controls.target.distanceToSquared(refs.cameraGoalTarget) < 0.0004
+        ) {
+          camera.position.copy(refs.cameraGoalPos);
+          controls.target.copy(refs.cameraGoalTarget);
+          refs.cameraGoalPos = null;
+          refs.cameraGoalTarget = null;
+        }
       }
 
       controls.update();
@@ -197,6 +313,11 @@ export function ZoetropeCanvas3D({
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
+      renderer.domElement.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      controls.removeEventListener('start', cancelCameraLerp);
       controls.dispose();
 
       if (sceneRefs.current?.currentStripTexture) {
@@ -222,6 +343,26 @@ export function ZoetropeCanvas3D({
       }
     };
   }, []);
+
+  // Smoothly glide camera between Overview and Peephole slit-level view
+  useEffect(() => {
+    const refs = sceneRefs.current;
+    if (!refs) return;
+    if (cameraPreset === 'peephole') {
+      refs.cameraGoalPos = PEEPHOLE_POS.clone();
+      refs.cameraGoalTarget = PEEPHOLE_TARGET.clone();
+    } else {
+      refs.cameraGoalPos = OVERVIEW_POS.clone();
+      refs.cameraGoalTarget = OVERVIEW_TARGET.clone();
+    }
+  }, [cameraPreset]);
+
+  // Step 1/12 revolution when user steps frames via keyboard in 3D view
+  useEffect(() => {
+    if (stepTrigger.seq === 0) return;
+    continuousAngleRef.current += stepTrigger.delta * ((Math.PI * 2) / 12);
+    manualVelocityRef.current = 0;
+  }, [stepTrigger]);
 
   // Sync studio vs. theater lighting
   useEffect(() => {

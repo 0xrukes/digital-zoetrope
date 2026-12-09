@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Film, Lightbulb } from 'lucide-react';
-import { ZoetropeCanvas3D } from './components/ZoetropeCanvas3D';
+import { Eye, Film, Lightbulb } from 'lucide-react';
+import { CameraPreset, ZoetropeCanvas3D } from './components/ZoetropeCanvas3D';
 import { MotionPreview2D } from './components/MotionPreview2D';
 import { DrawerPanel } from './components/DrawerPanel';
 import { SettingsModal } from './components/SettingsModal';
@@ -100,6 +100,14 @@ export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('3d');
   const [lightingTheme, setLightingTheme] = useState<LightingTheme>('light');
   const [speed, setSpeed] = useState<number>(0.42);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isReversed, setIsReversed] = useState<boolean>(false);
+  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('overview');
+  const [manualFrameIndex, setManualFrameIndex] = useState<number>(0);
+  const [stepTrigger, setStepTrigger] = useState<{ seq: number; delta: number }>({
+    seq: 0,
+    delta: 0,
+  });
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [printKitOpen, setPrintKitOpen] = useState<boolean>(false);
@@ -334,6 +342,91 @@ export default function App() {
     [activeStripId]
   );
 
+  const handleTogglePlay = useCallback(() => {
+    setIsPlaying((p) => {
+      if (!p && speed <= 0.001) {
+        setSpeed(0.42);
+      }
+      return !p;
+    });
+  }, [speed]);
+
+  const handleToggleReverse = useCallback(() => {
+    setIsReversed((r) => !r);
+  }, []);
+
+  const handleScrubFrame = useCallback((index: number) => {
+    setIsPlaying(false);
+    setManualFrameIndex(((index % 12) + 12) % 12);
+  }, []);
+
+  const handleStepFrame = useCallback((delta: number) => {
+    setIsPlaying(false);
+    setManualFrameIndex((prev) => (((prev + delta) % 12) + 12) % 12);
+    setStepTrigger((prev) => ({ seq: prev.seq + 1, delta }));
+  }, []);
+
+  const handleSwitchViewMode = useCallback((next: ViewMode) => {
+    setViewMode(next);
+    if (next === '2d' && typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setDrawerOpen(false);
+    }
+  }, []);
+
+  // Global keyboard shortcuts (Space, Left/Right, R, 2/3, Esc)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (settingsOpen || printKitOpen) {
+        if (e.key === 'Escape') {
+          setSettingsOpen(false);
+          setPrintKitOpen(false);
+        }
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        handleTogglePlay();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handleStepFrame(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleStepFrame(1);
+      } else if (e.key === 'r' || e.key === 'R') {
+        handleToggleReverse();
+      } else if (e.key === '2') {
+        handleSwitchViewMode('2d');
+      } else if (e.key === '3') {
+        handleSwitchViewMode('3d');
+      } else if (e.key === 'Escape' && drawerOpen) {
+        setDrawerOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    drawerOpen,
+    handleStepFrame,
+    handleSwitchViewMode,
+    handleTogglePlay,
+    handleToggleReverse,
+    printKitOpen,
+    settingsOpen,
+  ]);
+
   const isLight3D = viewMode === '3d' && lightingTheme === 'light';
   const sliderPct = Math.round(speed * 100);
 
@@ -346,35 +439,71 @@ export default function App() {
           speed={speed}
           lightingTheme={lightingTheme}
           strobeSync={settings.strobeSync}
+          isPlaying={isPlaying}
+          isReversed={isReversed}
+          cameraPreset={cameraPreset}
+          stepTrigger={stepTrigger}
         />
       ) : (
         <MotionPreview2D
           processedStrip={activeProcessedStrip}
           speed={speed}
+          isPlaying={isPlaying}
+          isReversed={isReversed}
+          manualFrameIndex={manualFrameIndex}
+          stripName={activeStrip?.name ?? 'strip'}
+          onTogglePlay={handleTogglePlay}
+          onToggleReverse={handleToggleReverse}
+          onScrubFrame={handleScrubFrame}
+          onStepFrame={handleStepFrame}
         />
       )}
 
-      {/* Top-Left: Lightbulb (Studio vs. Theater mode, hidden in 2D preview) */}
+      {/* Top-Left: Lightbulb & Peephole Camera Toggle (hidden in 2D preview) */}
       {viewMode === '3d' && (
-        <button
-          type="button"
-          onClick={() =>
-            setLightingTheme((t) => (t === 'light' ? 'dark' : 'light'))
-          }
-          title={
-            lightingTheme === 'light'
-              ? 'Switch to Theater Dark mode'
-              : 'Switch to Studio Light mode'
-          }
-          aria-label="Toggle studio lighting"
-          className={`fixed top-5 left-5 z-30 w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
-            isLight3D
-              ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
-              : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
-          }`}
-        >
-          <Lightbulb className="w-4 h-4 stroke-[1.7]" />
-        </button>
+        <div className="fixed top-5 left-5 z-30 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              setLightingTheme((t) => (t === 'light' ? 'dark' : 'light'))
+            }
+            title={
+              lightingTheme === 'light'
+                ? 'Switch to Theater Dark mode'
+                : 'Switch to Studio Light mode'
+            }
+            aria-label="Toggle studio lighting"
+            className={`w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
+              isLight3D
+                ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+                : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+            }`}
+          >
+            <Lightbulb className="w-4 h-4 stroke-[1.7]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setCameraPreset((c) => (c === 'overview' ? 'peephole' : 'overview'))
+            }
+            title={
+              cameraPreset === 'overview'
+                ? 'Peephole view (look through viewing slits)'
+                : 'Return to Overview camera'
+            }
+            aria-label="Toggle peephole camera view"
+            className={`w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
+              cameraPreset === 'peephole'
+                ? 'bg-[#d4b46a] border-[#d4b46a] text-[#161512]'
+                : isLight3D
+                ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+                : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+            }`}
+          >
+            <Eye className="w-4 h-4 stroke-[1.7]" />
+          </button>
+        </div>
       )}
 
       {/* Top-Center: Minimal Playback Speed Slider (no numbers or +/- labels) */}
@@ -419,7 +548,12 @@ export default function App() {
         strips={allStrips}
         processedMap={processedMap}
         activeStripId={activeStrip?.id ?? ''}
-        onSelectStrip={(id) => setActiveStripId(id)}
+        onSelectStrip={(id) => {
+          setActiveStripId(id);
+          if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setDrawerOpen(false);
+          }
+        }}
         onDeleteCustomStrip={handleDeleteCustomStrip}
         onGenerateStrip={handleGenerateStrip}
         onCancelGeneration={handleCancelGeneration}
@@ -435,7 +569,7 @@ export default function App() {
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5">
         <button
           type="button"
-          onClick={() => setViewMode((m) => (m === '3d' ? '2d' : '3d'))}
+          onClick={() => handleSwitchViewMode(viewMode === '3d' ? '2d' : '3d')}
           title={
             viewMode === '3d'
               ? 'Switch to 2D looping motion preview'
