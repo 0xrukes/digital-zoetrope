@@ -455,11 +455,6 @@ export default function App() {
     setIsReversed((r) => !r);
   }, []);
 
-  const handleScrubFrame = useCallback((index: number) => {
-    setIsPlaying(false);
-    setManualFrameIndex(((index % 12) + 12) % 12);
-  }, []);
-
   const handleStepFrame = useCallback((delta: number) => {
     setIsPlaying(false);
     setManualFrameIndex((prev) => (((prev + delta) % 12) + 12) % 12);
@@ -540,19 +535,21 @@ export default function App() {
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
-      {/* Main Viewport: 3D Zoetrope or 2D Looping Motion Preview */}
-      {viewMode === '3d' ? (
-        <ZoetropeCanvas3D
-          processedStrip={activeProcessedStrip}
-          speed={speed}
-          lightingTheme={lightingTheme}
-          strobeSync={settings.strobeSync}
-          isPlaying={isPlaying}
-          isReversed={isReversed}
-          cameraPreset={cameraPreset}
-          stepTrigger={stepTrigger}
-        />
-      ) : (
+      {/* Keep 3D Zoetrope mounted so toggling 3D/2D is instant; RAF pauses while hidden */}
+      <ZoetropeCanvas3D
+        processedStrip={activeProcessedStrip}
+        speed={speed}
+        lightingTheme={lightingTheme}
+        strobeSync={settings.strobeSync}
+        isActive={viewMode === '3d'}
+        isPlaying={isPlaying}
+        isReversed={isReversed}
+        cameraPreset={cameraPreset}
+        stepTrigger={stepTrigger}
+      />
+
+      {/* 2D Looping Motion Preview */}
+      {viewMode === '2d' && (
         <MotionPreview2D
           processedStrip={activeProcessedStrip}
           speed={speed}
@@ -560,10 +557,6 @@ export default function App() {
           isReversed={isReversed}
           manualFrameIndex={manualFrameIndex}
           stripName={activeStrip?.name ?? 'strip'}
-          onTogglePlay={handleTogglePlay}
-          onToggleReverse={handleToggleReverse}
-          onScrubFrame={handleScrubFrame}
-          onStepFrame={handleStepFrame}
         />
       )}
 

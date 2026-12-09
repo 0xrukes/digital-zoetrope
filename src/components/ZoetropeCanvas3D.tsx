@@ -23,6 +23,7 @@ interface ZoetropeCanvas3DProps {
   speed: number;
   lightingTheme: LightingTheme;
   strobeSync: boolean;
+  isActive: boolean;
   isPlaying: boolean;
   isReversed: boolean;
   cameraPreset: CameraPreset;
@@ -34,6 +35,7 @@ export function ZoetropeCanvas3D({
   speed,
   lightingTheme,
   strobeSync,
+  isActive,
   isPlaying,
   isReversed,
   cameraPreset,
@@ -42,6 +44,7 @@ export function ZoetropeCanvas3D({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const speedRef = useRef(speed);
   const strobeRef = useRef(strobeSync);
+  const isActiveRef = useRef(isActive);
   const isPlayingRef = useRef(isPlaying);
   const isReversedRef = useRef(isReversed);
   const continuousAngleRef = useRef(0);
@@ -49,6 +52,7 @@ export function ZoetropeCanvas3D({
 
   speedRef.current = speed;
   strobeRef.current = strobeSync;
+  isActiveRef.current = isActive;
   isPlayingRef.current = isPlaying;
   isReversedRef.current = isReversed;
 
@@ -68,6 +72,8 @@ export function ZoetropeCanvas3D({
     darkFloorMat: THREE.MeshStandardMaterial;
     cameraGoalPos: THREE.Vector3 | null;
     cameraGoalTarget: THREE.Vector3 | null;
+    startLoop: () => void;
+    stopLoop: () => void;
   } | null>(null);
 
   useEffect(() => {
@@ -194,6 +200,8 @@ export function ZoetropeCanvas3D({
       darkFloorMat,
       cameraGoalPos: null,
       cameraGoalTarget: null,
+      startLoop: () => {},
+      stopLoop: () => {},
     };
 
     // Manual drum spin physics when paused or speed is 0
@@ -204,6 +212,7 @@ export function ZoetropeCanvas3D({
     let lastPointerTime = 0;
 
     const onPointerDown = (e: PointerEvent) => {
+      if (!isActiveRef.current) return;
       if (isPlayingRef.current && speedRef.current > 0.001) return;
       const rect = renderer.domElement.getBoundingClientRect();
       pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -260,6 +269,10 @@ export function ZoetropeCanvas3D({
     let lastTime = performance.now();
 
     const animate = (now: number) => {
+      if (!isActiveRef.current) {
+        rafId = 0;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
@@ -308,10 +321,34 @@ export function ZoetropeCanvas3D({
       controls.update();
       renderer.render(scene, camera);
     };
-    rafId = requestAnimationFrame(animate);
+
+    const startLoop = () => {
+      lastTime = performance.now();
+      controls.update();
+      renderer.render(scene, camera);
+      if (!rafId) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    if (sceneRefs.current) {
+      sceneRefs.current.startLoop = startLoop;
+      sceneRefs.current.stopLoop = stopLoop;
+    }
+
+    if (isActiveRef.current) {
+      startLoop();
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener('resize', handleResize);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown, true);
       window.removeEventListener('pointermove', onPointerMove);
@@ -343,6 +380,17 @@ export function ZoetropeCanvas3D({
       }
     };
   }, []);
+
+  // Pause RAF when hidden in 2D mode; render immediately & resume when returning to 3D
+  useEffect(() => {
+    const refs = sceneRefs.current;
+    if (!refs) return;
+    if (isActive) {
+      refs.startLoop();
+    } else {
+      refs.stopLoop();
+    }
+  }, [isActive]);
 
   // Smoothly glide camera between Overview and Peephole slit-level view
   useEffect(() => {
@@ -418,18 +466,26 @@ export function ZoetropeCanvas3D({
     if (prevTex) {
       prevTex.dispose();
     }
+    if (isActiveRef.current) {
+      refs.renderer.render(refs.scene, refs.camera);
+    }
   }, [processedStrip]);
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-full h-full cursor-grab active:cursor-grabbing transition-colors duration-500"
+      className={`fixed inset-0 z-0 w-full h-full cursor-grab active:cursor-grabbing transition-opacity duration-150 ${
+        isActive
+          ? 'opacity-100 pointer-events-auto'
+          : 'opacity-0 pointer-events-none'
+      }`}
       style={{
         background:
           lightingTheme === 'light'
             ? 'radial-gradient(circle at 52% 46%, #f3f0e4 0%, #ede9da 62%, #e3decb 100%)'
             : 'radial-gradient(circle at 50% 42%, #191817 0%, #0d0d0c 60%, #070707 100%)',
       }}
+      aria-hidden={!isActive}
       aria-label="Interactive 3D Digital Zoetrope"
     />
   );
