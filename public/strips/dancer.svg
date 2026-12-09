@@ -1,0 +1,409 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+      <g transform="translate(0, 0)">
+        <clipPath id="dc0"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc0)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(0.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(77.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(16.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-12.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-88.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 0)">
+        <clipPath id="dc1"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc1)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="28.3" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 125.0) rotate(7.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(70.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(-10.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(12.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-80.2)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 0)">
+        <clipPath id="dc2"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc2)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="31.4" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 112.6) rotate(12.1)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(51.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(-29.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(29.6)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-59.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 0)">
+        <clipPath id="dc3"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc3)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="32.5" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 108.0) rotate(14.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(25.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(-36.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(36.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-30.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 256)">
+        <clipPath id="dc4"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc4)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="31.4" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 112.6) rotate(12.1)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(-1.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(-29.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(29.6)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-1.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 256)">
+        <clipPath id="dc5"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc5)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="28.3" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 125.0) rotate(7.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(-20.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(-10.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(12.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(20.2)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 256)">
+        <clipPath id="dc6"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc6)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(0.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(-27.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(16.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-12.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(28.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 256)">
+        <clipPath id="dc7"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc7)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(-7.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(-20.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(42.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-36.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(20.2)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 512)">
+        <clipPath id="dc8"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc8)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(-12.1)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(-1.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(61.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-53.6)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-1.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 512)">
+        <clipPath id="dc9"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc9)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(-14.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(25.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(68.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-60.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-30.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 512)">
+        <clipPath id="dc10"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc10)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(-12.1)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(51.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(61.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-53.6)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-59.0)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 512)">
+        <clipPath id="dc11"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#dc11)">
+          <rect width="256" height="256" fill="#e8e1cc"/>
+          <!-- Aged parchment horizon & subtle paper grain -->
+          <line x1="0" y1="204" x2="256" y2="204" stroke="#b9ae92" stroke-width="1.6"/>
+          <ellipse cx="128" cy="206" rx="24.0" ry="4.5" fill="#c7bc9f" opacity="0.75"/>
+          <!-- Silhouette Dancer -->
+          <g transform="translate(128, 142.0) rotate(-7.0)" fill="#1c1916" stroke="#1c1916" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Trailing Arm -->
+            <g transform="translate(-3, -24) rotate(70.0)">
+              <path d="M 0 0 L -22 14 L -38 8" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Trailing Leg -->
+            <g transform="translate(-4, 14) rotate(42.0)">
+              <path d="M 0 0 L -8 24 L -16 46" stroke-width="8.5" fill="none"/>
+              <path d="M -16 46 L -24 49" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Leading Leg -->
+            <g transform="translate(4, 14) rotate(-36.0)">
+              <path d="M 0 0 L 14 22 L 10 46" stroke-width="9" fill="none"/>
+              <path d="M 10 46 L 19 48" stroke-width="5" fill="none"/>
+            </g>
+            <!-- Torso & flared Victorian tunic -->
+            <path d="M -9 -28 L 9 -28 L 12 8 L 22 22 L -20 22 L -10 8 Z" stroke-width="2"/>
+            <!-- Leading Arm -->
+            <g transform="translate(5, -24) rotate(-80.2)">
+              <path d="M 0 0 L 20 -12 L 36 -24" stroke-width="6.5" fill="none"/>
+            </g>
+            <!-- Head -->
+            <circle cx="2" cy="-41" r="10.5"/>
+          </g>
+        </g>
+      </g></svg>

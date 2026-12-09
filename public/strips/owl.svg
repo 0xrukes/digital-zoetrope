@@ -1,0 +1,589 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+      <g transform="translate(0, 0)">
+        <clipPath id="oc0"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc0)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 124.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 44.0 -10.0 88.0 0.0 C 74.8 18.0, 39.6 16.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 42.2 -3.0 81.0 6.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 39.6 4.0 72.2 13.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 35.2 11.0 59.8 17.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 44.0 -10.0 88.0 0.0 C 74.8 18.0, 39.6 16.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 42.2 -3.0 81.0 6.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 39.6 4.0 72.2 13.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 35.2 11.0 59.8 17.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 0)">
+        <clipPath id="oc1"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc1)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 125.3)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 39.0 9.0 78.0 33.0 C 66.3 51.0, 35.1 35.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 16.0 71.8 39.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 23.0 64.0 46.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 30.0 53.0 50.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 39.0 9.0 78.0 33.0 C 66.3 51.0, 35.1 35.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 16.0 71.8 39.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 23.0 64.0 46.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 30.0 53.0 50.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 0)">
+        <clipPath id="oc2"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc2)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 129.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 35.3 22.9 70.7 57.2 C 60.1 75.2, 31.8 48.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 29.9 65.0 63.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 36.9 58.0 70.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 43.9 48.1 74.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 35.3 22.9 70.7 57.2 C 60.1 75.2, 31.8 48.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 29.9 65.0 63.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 36.9 58.0 70.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 43.9 48.1 74.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 0)">
+        <clipPath id="oc3"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc3)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 134.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 34.0 28.0 68.0 66.0 C 57.8 84.0, 30.6 54.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 32.6 35.0 62.6 72.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 30.6 42.0 55.8 79.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 27.2 49.0 46.2 83.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 34.0 28.0 68.0 66.0 C 57.8 84.0, 30.6 54.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 32.6 35.0 62.6 72.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 30.6 42.0 55.8 79.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 27.2 49.0 46.2 83.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 256)">
+        <clipPath id="oc4"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc4)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 139.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 35.3 22.9 70.7 57.2 C 60.1 75.2, 31.8 48.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 29.9 65.0 63.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 36.9 58.0 70.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 43.9 48.1 74.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 35.3 22.9 70.7 57.2 C 60.1 75.2, 31.8 48.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 29.9 65.0 63.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 36.9 58.0 70.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 43.9 48.1 74.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 256)">
+        <clipPath id="oc5"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc5)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 142.7)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 39.0 9.0 78.0 33.0 C 66.3 51.0, 35.1 35.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 16.0 71.8 39.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 23.0 64.0 46.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 30.0 53.0 50.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 39.0 9.0 78.0 33.0 C 66.3 51.0, 35.1 35.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 16.0 71.8 39.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 23.0 64.0 46.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 30.0 53.0 50.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 256)">
+        <clipPath id="oc6"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc6)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 144.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 44.0 -10.0 88.0 0.0 C 74.8 18.0, 39.6 16.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 42.2 -3.0 81.0 6.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 39.6 4.0 72.2 13.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 35.2 11.0 59.8 17.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 44.0 -10.0 88.0 0.0 C 74.8 18.0, 39.6 16.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 42.2 -3.0 81.0 6.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 39.6 4.0 72.2 13.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 35.2 11.0 59.8 17.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 256)">
+        <clipPath id="oc7"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc7)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 142.7)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 39.0 -29.0 78.0 -33.0 C 66.3 -15.0, 35.1 -3.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 -22.0 71.8 -27.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 -15.0 64.0 -20.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 -8.0 53.0 -16.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 39.0 -29.0 78.0 -33.0 C 66.3 -15.0, 35.1 -3.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 -22.0 71.8 -27.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 -15.0 64.0 -20.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 -8.0 53.0 -16.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 512)">
+        <clipPath id="oc8"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc8)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 139.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 35.3 -42.9 70.7 -57.2 C 60.1 -39.2, 31.8 -16.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 -35.9 65.0 -51.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 -28.9 58.0 -44.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 -21.9 48.1 -40.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 35.3 -42.9 70.7 -57.2 C 60.1 -39.2, 31.8 -16.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 -35.9 65.0 -51.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 -28.9 58.0 -44.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 -21.9 48.1 -40.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 512)">
+        <clipPath id="oc9"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc9)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 134.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 34.0 -48.0 68.0 -66.0 C 57.8 -48.0, 30.6 -22.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 32.6 -41.0 62.6 -60.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 30.6 -34.0 55.8 -53.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 27.2 -27.0 46.2 -49.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 34.0 -48.0 68.0 -66.0 C 57.8 -48.0, 30.6 -22.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 32.6 -41.0 62.6 -60.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 30.6 -34.0 55.8 -53.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 27.2 -27.0 46.2 -49.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 512)">
+        <clipPath id="oc10"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc10)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 129.0)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 35.3 -42.9 70.7 -57.2 C 60.1 -39.2, 31.8 -16.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 -35.9 65.0 -51.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 -28.9 58.0 -44.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 -21.9 48.1 -40.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 35.3 -42.9 70.7 -57.2 C 60.1 -39.2, 31.8 -16.9, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 33.9 -35.9 65.0 -51.2"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 31.8 -28.9 58.0 -44.2"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 28.3 -21.9 48.1 -40.2"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 512)">
+        <clipPath id="oc11"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#oc11)">
+          <rect width="256" height="256" fill="#111214"/>
+          <g transform="translate(128, 125.3)">
+            <!-- Left & Right Wings -->
+            
+              <g transform="scale(-1, 1)">
+                <path d="M 10 -8 Q 39.0 -29.0 78.0 -33.0 C 66.3 -15.0, 35.1 -3.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 -22.0 71.8 -27.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 -15.0 64.0 -20.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 -8.0 53.0 -16.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+              <g transform="scale(1, 1)">
+                <path d="M 10 -8 Q 39.0 -29.0 78.0 -33.0 C 66.3 -15.0, 35.1 -3.0, 12 12 Z"
+                  fill="#dfd1b2" stroke="#221b12" stroke-width="1.8"/>
+                <path d="M 14 -2 Q 37.4 -22.0 71.8 -27.0"
+                  stroke="#9c7c40" stroke-width="1.4" fill="none"/>
+                <path d="M 14 4 Q 35.1 -15.0 64.0 -20.0"
+                  stroke="#9c7c40" stroke-width="1.2" fill="none"/>
+                <path d="M 12 9 Q 31.2 -8.0 53.0 -16.0"
+                  stroke="#7d6130" stroke-width="1.1" fill="none"/>
+              </g>
+            
+            <!-- Tail feathers -->
+            <path d="M -12 24 L -16 48 L 0 54 L 16 48 L 12 24 Z" fill="#c8b082" stroke="#1f1912" stroke-width="1.5"/>
+            <path d="M -6 26 L -7 50 M 0 26 L 0 53 M 6 26 L 7 50" stroke="#7d6130" stroke-width="1.1"/>
+            <!-- Torso -->
+            <ellipse cx="0" cy="6" rx="18" ry="26" fill="#ede2ca" stroke="#1f1912" stroke-width="1.8"/>
+            <!-- Breast etching -->
+            <path d="M -8 0 Q 0 4 8 0 M -10 8 Q 0 12 10 8 M -8 16 Q 0 20 8 16" stroke="#a6884e" stroke-width="1.2" fill="none"/>
+            <!-- Claws tucked -->
+            <path d="M -7 28 L -9 34 M 7 28 L 9 34" stroke="#b5944f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Owl Head & Heart Facial Disc -->
+            <circle cx="0" cy="-24" r="16" fill="#efe5cf" stroke="#1f1912" stroke-width="1.8"/>
+            <path d="M -12 -26 Q -6 -32 0 -24 Q 6 -32 12 -26 Q 10 -15 0 -13 Q -10 -15 -12 -26 Z"
+              fill="#faf3e3" stroke="#b5944f" stroke-width="1.2"/>
+            <!-- Eyes & Beak -->
+            <circle cx="-5.5" cy="-24" r="2.4" fill="#171410"/>
+            <circle cx="5.5" cy="-24" r="2.4" fill="#171410"/>
+            <path d="M -2.5 -20 L 0 -14 L 2.5 -20 Z" fill="#c89e46" stroke="#171410" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g></svg>

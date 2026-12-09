@@ -1,0 +1,817 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+      <g transform="translate(0, 0)">
+        <clipPath id="fc0"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc0)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(0, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(64, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(128, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(192, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(256, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 148.0) rotate(7.0)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(-18.2)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(-3.6)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -18.0, -88 -2.0, -96 10.0 C -82 17.982805890962673, -58 8.97850736370334, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 4.0 C -88 7.0, -95 9.0, -96 10.0 C -89 14.0, -81 12.5, -75 9.5 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(18.0)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(6.8)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(-4.2)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 0)">
+        <clipPath id="fc1"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc1)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-21, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(43, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(107, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(171, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(235, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 155.0) rotate(6.1)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(-27.7)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(-21.0)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -11.8, -88 1.7, -96 12.5 C -82 20.471786635812542, -58 12.08973329476568, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 7.1 C -88 9.5, -95 11.5, -96 12.5 C -89 16.5, -81 15.3, -75 12.3 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(26.3)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(22.5)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(-3.6)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 0)">
+        <clipPath id="fc2"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc2)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-42, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(22, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(86, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(150, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(214, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 160.1) rotate(3.5)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(-29.8)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(-32.8)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -4.6, -88 6.1, -96 15.4 C -82 23.370250917458893, -58 15.712813646823614, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 10.7 C -88 12.4, -95 14.4, -96 15.4 C -89 19.4, -81 18.5, -75 15.5 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(27.6)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(32.2)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(-2.1)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 0)">
+        <clipPath id="fc3"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc3)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-63, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(1, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(65, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(129, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(193, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 162.0) rotate(0.0)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(-23.9)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(-35.8)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 1.8, -88 9.9, -96 17.9 C -82 25.901557572344124, -58 18.876946965430157, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 13.9 C -88 14.9, -95 16.9, -96 17.9 C -89 21.9, -81 21.4, -75 18.4 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(21.4)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(33.3)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(-0.0)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 256)">
+        <clipPath id="fc4"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc4)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-20, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(44, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(108, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(172, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(236, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 160.1) rotate(-3.5)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(-11.6)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(-29.2)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 5.5, -88 12.1, -96 19.4 C -82 27.38744502649622, -58 20.734306283120276, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 15.7 C -88 16.4, -95 18.4, -96 19.4 C -89 23.4, -81 23.1, -75 20.1 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(9.5)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(25.5)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(2.1)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 256)">
+        <clipPath id="fc5"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc5)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-41, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(23, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(87, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(151, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(215, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 155.0) rotate(-6.1)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(3.8)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(-14.8)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 5.6, -88 12.1, -96 19.4 C -82 27.429770936531582, -58 20.787213670664478, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 15.8 C -88 16.4, -95 18.4, -96 19.4 C -89 23.4, -81 23.1, -75 20.1 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(-4.9)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(10.8)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(3.6)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 256)">
+        <clipPath id="fc6"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc6)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-62, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(2, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(66, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(130, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(194, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 148.0) rotate(-7.0)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(18.2)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(3.6)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 2.0, -88 10.0, -96 18.0 C -82 26.017194109037327, -58 19.021492636296657, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 14.0 C -88 15.0, -95 17.0, -96 18.0 C -89 22.0, -81 21.5, -75 18.5 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(-18.0)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(-6.8)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(4.2)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 256)">
+        <clipPath id="fc7"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc7)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-19, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(45, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(109, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(173, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(237, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 141.0) rotate(-6.1)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(27.7)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(21.0)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -4.2, -88 6.3, -96 15.5 C -82 23.528213364187454, -58 15.910266705234319, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 10.9 C -88 12.5, -95 14.5, -96 15.5 C -89 19.5, -81 18.7, -75 15.7 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(-26.3)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(-22.5)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(3.6)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 512)">
+        <clipPath id="fc8"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc8)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-40, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(24, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(88, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(152, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(216, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 135.9) rotate(-3.5)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(29.8)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(32.8)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -11.4, -88 1.9, -96 12.6 C -82 20.62974908254111, -58 12.287186353176386, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 7.3 C -88 9.6, -95 11.6, -96 12.6 C -89 16.6, -81 15.5, -75 12.5 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(-27.6)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(-32.2)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(2.1)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(256, 512)">
+        <clipPath id="fc9"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc9)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-61, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(3, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(67, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(131, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(195, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 134.0) rotate(-0.0)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(23.9)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(35.8)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -17.8, -88 -1.9, -96 10.1 C -82 18.098442427655876, -58 9.123053034569843, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 4.1 C -88 7.1, -95 9.1, -96 10.1 C -89 14.1, -81 12.6, -75 9.6 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(-21.4)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(-33.3)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(0.0)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(512, 512)">
+        <clipPath id="fc10"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc10)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-18, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(46, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(110, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(174, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(238, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 135.9) rotate(3.5)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(11.6)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(29.2)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -21.5, -88 -4.1, -96 8.6 C -82 16.61255497350378, -58 7.265693716879724, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 2.3 C -88 5.6, -95 7.6, -96 8.6 C -89 12.6, -81 10.9, -75 7.9 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(-9.5)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(-25.5)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(-2.1)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(768, 512)">
+        <clipPath id="fc11"><rect width="256" height="256"/></clipPath>
+        <g clip-path="url(#fc11)">
+          <!-- Subtle woodcut night sky texture lines -->
+          <rect width="256" height="256" fill="#111214"/>
+          <path d="M 16 198 Q 128 193 240 198" stroke="#3c4628" stroke-width="2" fill="none"/>
+          <!-- Olive grass tufts scrolling smoothly -->
+          <g transform="translate(-39, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(25, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(89, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(153, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g><g transform="translate(217, 196)">
+              <path d="M 12 4 L 8 -10 M 16 4 L 18 -13 M 22 4 L 28 -8 M 42 5 L 39 -7 M 48 5 L 53 -11" stroke="#5c6b36" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 4 14 L 58 14" stroke="#2c331b" stroke-width="1.5"/>
+            </g>
+          <!-- Running Fox -->
+          <g transform="translate(132, 141.0) rotate(6.1)">
+            <!-- Back legs (far & near) -->
+            <g transform="translate(-32, 8) rotate(-3.8)">
+              <path d="M 0 0 L -8 20 L -16 36" stroke="#8a3c16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -14 32 L -18 39" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(-26, 8) rotate(14.8)">
+              <path d="M 0 0 L -6 21 L -12 38" stroke="#c75921" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M -10 33 L -14 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M -38 -2 C -64 -21.6, -88 -4.1, -96 8.6 C -82 16.570229063468418, -58 7.212786329335521, -34 6 Z"
+              fill="#d66326" stroke="#1a120d" stroke-width="1.6"/>
+            <path d="M -78 2.2 C -88 5.6, -95 7.6, -96 8.6 C -89 12.6, -81 10.9, -75 7.9 Z"
+              fill="#efe3c8"/>
+            <!-- Front legs (far & near) -->
+            <g transform="translate(26, 8) rotate(4.9)">
+              <path d="M 0 0 L 7 20 L 11 36" stroke="#8a3c16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 10 32 L 12 38" stroke="#181210" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(30, 8) rotate(-10.8)">
+              <path d="M 0 0 L 8 20 L 14 38" stroke="#cf6024" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 12 33 L 15 40" stroke="#181210" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <!-- Torso & chest -->
+            <path d="M -40 2 C -26 -14, 16 -15, 38 -4 C 46 2, 42 14, 24 16 C 2 18, -24 14, -40 2 Z"
+              fill="#d96728" stroke="#1a120d" stroke-width="1.8"/>
+            <path d="M 12 4 C 24 4, 34 8, 38 2 C 36 12, 24 15, 10 14 Z" fill="#efe3c8" opacity="0.9"/>
+            <!-- Woodcut hatching lines along back -->
+            <path d="M -22 -6 Q 0 -9 22 -4 M -18 -2 Q 4 -5 24 0 M -12 3 Q 8 1 22 4" stroke="#7d3110" stroke-width="1.2" fill="none"/>
+            <!-- Neck & Head -->
+            <g transform="translate(38, -8) rotate(-3.6)">
+              <path d="M -6 8 L 6 -10 L 18 -6 L 34 2 L 16 10 L 2 12 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.6"/>
+              <path d="M 6 8 L 16 10 L 30 3 L 16 4 Z" fill="#efe3c8"/>
+              <!-- Ears -->
+              <path d="M 4 -8 L 1 -22 L 11 -11 Z" fill="#c7561e" stroke="#1a120d" stroke-width="1.4"/>
+              <path d="M 10 -8 L 11 -21 L 18 -8 Z" fill="#df6e2c" stroke="#1a120d" stroke-width="1.4"/>
+              <!-- Nose & Eye -->
+              <circle cx="34" cy="2" r="2.5" fill="#14110f"/>
+              <circle cx="17" cy="-3" r="1.8" fill="#14110f"/>
+            </g>
+          </g>
+        </g>
+      </g></svg>

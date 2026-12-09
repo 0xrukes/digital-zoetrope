@@ -1,0 +1,438 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Film, Lightbulb } from 'lucide-react';
+import { ZoetropeCanvas3D } from './components/ZoetropeCanvas3D';
+import { MotionPreview2D } from './components/MotionPreview2D';
+import { DrawerPanel } from './components/DrawerPanel';
+import { SettingsModal } from './components/SettingsModal';
+import { PrintKitModal } from './components/PrintKitModal';
+import { generateZoetropeStrip } from './lib/geminiApi';
+import { fileToDataUrl, processStripImage } from './lib/stripProcessor';
+import {
+  deleteCustomStrip,
+  loadCustomStrips,
+  loadSettings,
+  saveCustomStrip,
+  saveSettings,
+} from './lib/storage';
+import {
+  AppSettings,
+  GenerationState,
+  LightingTheme,
+  ProcessedStrip,
+  ReferenceImageData,
+  ViewMode,
+  ZoetropeStrip,
+} from './types';
+
+const PRESET_STRIPS: ZoetropeStrip[] = [
+  {
+    id: 'preset-trex',
+    name: 'Striding T-Rex',
+    sourceUrl: '/strips/trex.jpg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    createdAt: 1,
+  },
+  {
+    id: 'preset-horse',
+    name: 'Galloping Horse',
+    sourceUrl: '/strips/horse.jpg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    createdAt: 2,
+  },
+  {
+    id: 'preset-waves',
+    name: 'Cresting Waves',
+    sourceUrl: '/strips/waves.jpg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    createdAt: 3,
+  },
+  {
+    id: 'preset-fox',
+    name: 'Running Fox',
+    sourceUrl: '/strips/fox.svg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    cellInset: 0,
+    createdAt: 4,
+  },
+  {
+    id: 'preset-owl',
+    name: 'Hovering Owl',
+    sourceUrl: '/strips/owl.svg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    cellInset: 0,
+    createdAt: 5,
+  },
+  {
+    id: 'preset-dancer',
+    name: 'Leaping Silhouette',
+    sourceUrl: '/strips/dancer.svg',
+    layout: 'grid-4x3',
+    isPreset: true,
+    cellInset: 0,
+    createdAt: 6,
+  },
+];
+
+export default function App() {
+  const [viewMode, setViewMode] = useState<ViewMode>('3d');
+  const [lightingTheme, setLightingTheme] = useState<LightingTheme>('light');
+  const [speed, setSpeed] = useState<number>(0.42);
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
+  const [printKitOpen, setPrintKitOpen] = useState<boolean>(false);
+
+  const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
+  const [customStrips, setCustomStrips] = useState<ZoetropeStrip[]>([]);
+  const [activeStripId, setActiveStripId] = useState<string>('preset-trex');
+  const [processedMap, setProcessedMap] = useState<
+    Record<string, ProcessedStrip>
+  >({});
+  const [generationState, setGenerationState] = useState<GenerationState>({
+    status: 'idle',
+  });
+
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  const allStrips = useMemo(
+    () => [...PRESET_STRIPS, ...customStrips],
+    [customStrips]
+  );
+
+  // Load persisted custom strips from IndexedDB on mount
+  useEffect(() => {
+    let mounted = true;
+    loadCustomStrips().then((loaded) => {
+      if (mounted && loaded.length > 0) {
+        setCustomStrips(loaded);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  // Process all strips into 12-frame canvases and seamless horizontal strips
+  useEffect(() => {
+    let cancelled = false;
+
+    const processAll = async () => {
+      const nextEntries = await Promise.all(
+        allStrips.map(async (strip) => {
+          try {
+            const inset =
+              typeof strip.cellInset === 'number'
+                ? strip.cellInset
+                : settings.cellInset;
+            const processed = await processStripImage(
+              strip.id,
+              strip.sourceUrl,
+              strip.layout,
+              inset
+            );
+            return [strip.id, processed] as const;
+          } catch (err) {
+            console.error(`Failed to process strip ${strip.id}:`, err);
+            return null;
+          }
+        })
+      );
+
+      if (cancelled) return;
+      const map: Record<string, ProcessedStrip> = {};
+      for (const entry of nextEntries) {
+        if (entry) {
+          map[entry[0]] = entry[1];
+        }
+      }
+      setProcessedMap(map);
+    };
+
+    processAll();
+    return () => {
+      cancelled = true;
+    };
+  }, [allStrips, settings.cellInset]);
+
+  const activeStrip = useMemo(
+    () => allStrips.find((s) => s.id === activeStripId) ?? allStrips[0] ?? null,
+    [allStrips, activeStripId]
+  );
+
+  const activeProcessedStrip = activeStrip
+    ? processedMap[activeStrip.id] ?? null
+    : null;
+
+  const handleSaveSettings = useCallback((next: AppSettings) => {
+    setSettings(next);
+    saveSettings(next);
+  }, []);
+
+  const handleCancelGeneration = useCallback(() => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    setGenerationState({ status: 'idle' });
+  }, []);
+
+  const handleGenerateStrip = useCallback(
+    async (prompt: string, referenceImage: ReferenceImageData | null) => {
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
+      setGenerationState({ status: 'generating' });
+
+      try {
+        const result = await generateZoetropeStrip({
+          prompt,
+          referenceImage,
+          settings,
+          signal: controller.signal,
+        });
+
+        const newStrip: ZoetropeStrip = {
+          id: `custom-${Date.now()}`,
+          name: prompt.slice(0, 42),
+          sourceUrl: result.dataUrl,
+          layout: 'grid-4x3',
+          isPreset: false,
+          prompt,
+          createdAt: Date.now(),
+        };
+
+        await saveCustomStrip(newStrip);
+        setCustomStrips((prev) => [newStrip, ...prev]);
+        setActiveStripId(newStrip.id);
+        setViewMode('2d');
+        setGenerationState({ status: 'idle' });
+      } catch (err) {
+        if (controller.signal.aborted) {
+          setGenerationState({ status: 'idle' });
+          return;
+        }
+        const message =
+          err instanceof Error
+            ? err.message
+            : 'Failed to generate 12-frame loop.';
+        setGenerationState({ status: 'error', message });
+      } finally {
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+        }
+      }
+    },
+    [settings]
+  );
+
+  const handleUploadStripFile = useCallback(async (file: File) => {
+    try {
+      const { dataUrl } = await fileToDataUrl(file);
+      const newStrip: ZoetropeStrip = {
+        id: `upload-${Date.now()}`,
+        name: file.name.replace(/\.[^.]+$/, '') || 'Uploaded Strip',
+        sourceUrl: dataUrl,
+        isPreset: false,
+        createdAt: Date.now(),
+      };
+      await saveCustomStrip(newStrip);
+      setCustomStrips((prev) => [newStrip, ...prev]);
+      setActiveStripId(newStrip.id);
+      setGenerationState({ status: 'idle' });
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : 'Could not load uploaded strip.';
+      setGenerationState({ status: 'error', message });
+    }
+  }, []);
+
+  const handleDeleteCustomStrip = useCallback(
+    async (id: string) => {
+      await deleteCustomStrip(id);
+      setCustomStrips((prev) => prev.filter((s) => s.id !== id));
+      if (activeStripId === id) {
+        setActiveStripId('preset-trex');
+      }
+    },
+    [activeStripId]
+  );
+
+  const isLight3D = viewMode === '3d' && lightingTheme === 'light';
+  const sliderPct = Math.round(speed * 100);
+
+  return (
+    <main className="relative w-screen h-screen overflow-hidden select-none">
+      {/* Main Viewport: 3D Zoetrope or 2D Looping Motion Preview */}
+      {viewMode === '3d' ? (
+        <ZoetropeCanvas3D
+          processedStrip={activeProcessedStrip}
+          speed={speed}
+          lightingTheme={lightingTheme}
+          strobeSync={settings.strobeSync}
+        />
+      ) : (
+        <MotionPreview2D
+          processedStrip={activeProcessedStrip}
+          speed={speed}
+        />
+      )}
+
+      {/* Top-Left: Lightbulb (Studio vs. Theater mode, hidden in 2D preview) */}
+      {viewMode === '3d' && (
+        <button
+          type="button"
+          onClick={() =>
+            setLightingTheme((t) => (t === 'light' ? 'dark' : 'light'))
+          }
+          title={
+            lightingTheme === 'light'
+              ? 'Switch to Theater Dark mode'
+              : 'Switch to Studio Light mode'
+          }
+          aria-label="Toggle studio lighting"
+          className={`fixed top-5 left-5 z-30 w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
+            isLight3D
+              ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+              : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+          }`}
+        >
+          <Lightbulb className="w-4 h-4 stroke-[1.7]" />
+        </button>
+      )}
+
+      {/* Top-Center: Minimal Playback Speed Slider (no numbers or +/- labels) */}
+      <div className="fixed top-5 left-1/2 -translate-x-1/2 z-30 flex items-center h-[34px]">
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={speed}
+          onChange={(e) => setSpeed(parseFloat(e.target.value))}
+          aria-label="Playback speed"
+          className="zoetrope-speed-slider w-[124px]"
+          style={{
+            background: isLight3D
+              ? `linear-gradient(to right, #c8a862 0%, #c8a862 ${sliderPct}%, rgba(28, 25, 22, 0.2) ${sliderPct}%, rgba(28, 25, 22, 0.2) 100%)`
+              : `linear-gradient(to right, #d4b46a 0%, #d4b46a ${sliderPct}%, rgba(255, 255, 255, 0.22) ${sliderPct}%, rgba(255, 255, 255, 0.22) 100%)`,
+          }}
+        />
+      </div>
+
+      {/* Top-Right: Strip Drawer Toggle */}
+      <button
+        type="button"
+        onClick={() => setDrawerOpen((o) => !o)}
+        title={drawerOpen ? 'Close animation strips' : 'Open animation strips'}
+        aria-label="Toggle strips drawer"
+        className={`fixed top-5 right-5 z-30 w-[34px] h-[34px] rounded-full flex items-center justify-center backdrop-blur-md transition-all border ${
+          drawerOpen
+            ? 'bg-[#d4b46a] border-[#d4b46a] text-[#161512]'
+            : isLight3D
+            ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+            : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+        }`}
+      >
+        <Film className="w-4 h-4 stroke-[1.7]" />
+      </button>
+
+      {/* Right-Side Drawer Panel */}
+      <DrawerPanel
+        isOpen={drawerOpen}
+        strips={allStrips}
+        processedMap={processedMap}
+        activeStripId={activeStrip?.id ?? ''}
+        onSelectStrip={(id) => setActiveStripId(id)}
+        onDeleteCustomStrip={handleDeleteCustomStrip}
+        onGenerateStrip={handleGenerateStrip}
+        onCancelGeneration={handleCancelGeneration}
+        onUploadStripFile={handleUploadStripFile}
+        generationState={generationState}
+        settings={settings}
+        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenPrintKit={() => setPrintKitOpen(true)}
+      />
+
+      {/* Bottom-Center: Dual-Peephole View Mode Toggle + Micro-Caption */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setViewMode((m) => (m === '3d' ? '2d' : '3d'))}
+          title={
+            viewMode === '3d'
+              ? 'Switch to 2D looping motion preview'
+              : 'Return to 3D zoetrope drum'
+          }
+          aria-label="Toggle 2D motion preview"
+          className={`w-[38px] h-[30px] rounded-[10px] flex items-center justify-center backdrop-blur-md transition-all border ${
+            viewMode === '2d'
+              ? 'bg-[#d4b46a] border-[#d4b46a] text-[#161512] shadow-[0_0_20px_rgba(212,180,106,0.3)]'
+              : isLight3D
+              ? 'bg-black/[0.05] hover:bg-black/[0.1] border-black/[0.12] text-stone-700'
+              : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.14] text-stone-200'
+          }`}
+        >
+          {/* Dual-peephole / infinity-eyes zoetrope viewer icon */}
+          <svg
+            width="18"
+            height="10"
+            viewBox="0 0 22 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="6.5"
+              cy="6"
+              r="3.8"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+            <circle
+              cx="15.5"
+              cy="6"
+              r="3.8"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M10.3 6H11.7"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+
+        <p
+          className={`text-[10px] tracking-wide whitespace-nowrap ${
+            isLight3D ? 'text-stone-500/80' : 'text-stone-500/85'
+          }`}
+        >
+          Built in Antigravity · Powered by Nano Banana 3
+        </p>
+      </div>
+
+      {/* Modals (conditionally mounted so local draft state resets on open) */}
+      {settingsOpen && (
+        <SettingsModal
+          isOpen={settingsOpen}
+          settings={settings}
+          onSave={handleSaveSettings}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
+      {printKitOpen && (
+        <PrintKitModal
+          isOpen={printKitOpen}
+          activeStrip={activeStrip}
+          processedStrip={activeProcessedStrip}
+          onClose={() => setPrintKitOpen(false)}
+        />
+      )}
+    </main>
+  );
+}
